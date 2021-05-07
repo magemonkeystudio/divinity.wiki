@@ -1,1 +1,1 @@
-You can access the ProRPGItems wiki on our website: https://www.promcteam.com
+You can access the ProRPGItems wiki on our website: https://www.promcteam.com/wiki
