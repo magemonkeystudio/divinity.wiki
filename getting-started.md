@@ -1,0 +1,2 @@
+* The item_generator module is where you make custom RPG items with random stats based on class, level, etc for weapons, tools, and armor.
+* The custom_items module is where you make all your other items that need custom names, lore, model data, etc, but don't need damage or defense stats.
