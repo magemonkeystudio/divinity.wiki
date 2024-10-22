@@ -1,4 +1,4 @@
-These are the base commands, you can find [module](module) specific commands on the [module](module) pages.
+These are the base commands, you can find [modules](module) specific commands on the [modules](module) pages.
 
 > The commands for setting stats to items is only meant for testing purposes. Make the items your players will receive within the Divinity [modules](modules).
 
