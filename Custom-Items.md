@@ -44,7 +44,7 @@ material: The material of the item
 model-data: The custom model data of the item (resource pack needed for this feature)
 color: This sets the RGB color of potions and leather armor.
 unbreakable: Sets if the item is unbreakable
-item-flags: These are the list of flags you would like to hide on the item. available flag
+item-flags: These are the list of flags you would like to hide on the item. [Available Flags](https://web.archive.org/web/20220829170923/https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html)
 enchantments: List of enchantments you would like to add to the item
 tier: Sets the tier of the item. (you can add tiers in the main config.yml)
 ```
