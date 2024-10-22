@@ -1,0 +1,6 @@
+Every condition can have a ~message parameter that will print a message if the condition check fails.
+
+| **PREFIX**           | **DESCRIPTION**                                                                                          | **PARAMETERS**                    | **USAGE EXAMPLE**                                                                                         |
+|----------------------|----------------------------------------------------------------------------------------------------------|-----------------------------------|------------------------------------------------------------------------------------------------------------|
+| `[ENTITY_LEVEL]`      | Validates entity level. Level value will be taken from player/mob class plugin specified in engine.yml    | Amount, Target, Message           | `[ENTITY_LEVEL] ~amount: >5; ~target: self;` <br> `[ENTITY_LEVEL] ~amount: <10; ~target: mob;` <br> `[ENTITY_LEVEL] ~amount: =1; ~target: mob;` |
+| `[VAULT_BALANCE]`     | Validates target player balance. You must have an economy plugin installed.                              | Amount, Target, Message           | `[VAULT_BALANCE] ~amount: >100; ~target: self;` <br> `[VAULT_BALANCE] ~amount: <100; ~target: self;` <br> `[VAULT_BALANCE] ~amount: =0; ~target: self;` |
