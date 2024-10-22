@@ -10,7 +10,7 @@ This section provides a brief overview of the setup process for using the Fusion
 
 This section focuses on administrative tasks related to managing the Mirage plugin on your server, including commands, permissions, and configuration files.
 
-    [Commands](https://www.magemonkey.studio/divinity-commands)
+    [Commands](commands)
         Familiarize yourself with all available commands for managing Mirage features.
     [Permissions](https://www.magemonkey.studio/divinity-permissions)
         Understand the permissions system and configure permissions as needed.
