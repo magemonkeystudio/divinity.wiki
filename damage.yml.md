@@ -1,3 +1,4 @@
+## Damage Types
 * There can be unlimited custom damage types.
 * The damage type that you give the highest priority to becomes Minecraft's default damage.
 * If you only want custom damage, create a dummy damage and set the priority to 100. Make all other damage types less than 100 and those will register as non vanilla damage.
