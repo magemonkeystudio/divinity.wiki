@@ -7,6 +7,7 @@ This section focuses on administrative tasks related to managing the Mirage plug
 
 * [Commands](commands)
 * [Permissions](permissions)
+* [Placeholders](placeholders)
 * [Config Files](config-files)
 * [Modules](modules)
 * [Supported Plugins](supported-plugins)
