@@ -9,7 +9,9 @@ These files are located in the `/divinity/item_stats` folder.
 ## Language Files
 These files are located in the `/divinity/lang` folder.
 * [messages_en.yml](messages_en.yml)
-[modules](modules)
+## Modules
+These files are located in the `/divinity/modules` folder.
+* [modules](modules)
 ## Profiles
 * [gui.profile.yml](gui.profile.yml)
 * [gui.profiles.yml](gui.profiles.yml)
