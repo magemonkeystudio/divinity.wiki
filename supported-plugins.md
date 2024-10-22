@@ -8,8 +8,8 @@
 ### Attributes
 * Custom damage from Divinity can be used within the `/plugins/fabled/attributes.yml` file.
 * The 2 stats that support Divinity's custom damage are:
-  * rpgdamage-<damage>
-  * rpgdefense-<defense>
+  * `rpgdamage-<damage>`
+  * `rpgdefense-<defense>`
 <pre>
   stats:
     rpgdamage-cold: 'v(a*.05+1)'
