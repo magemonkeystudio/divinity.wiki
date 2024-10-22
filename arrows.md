@@ -51,7 +51,7 @@ settings:
   Example: `durability: 10`
 
 - **skull-hash**: player head  
-  Player head textures can be found here.  
+  Player head textures can be found [here](https://web.archive.org/web/20240116125227/https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html).  
   Example: `skull-hash: ''`
 
 - **enchanted**: true/false  
@@ -71,30 +71,30 @@ settings:
   Example: `item-flags: - HIDE_ATTRIBUTES - HIDE_ENCHANTS`
 
 - **additional-stats**: Item Stats  
-  Item stats can be found [1]. Stats like DODGE_RATE will be applied to the enemy too, so to decrease enemy stats put negative number. Add percent (%) symbol at the end of the value to work as a multiplier.  
+  Item stats can be found [here](stats.yml). Stats like DODGE_RATE will be applied to the enemy too, so to decrease enemy stats put negative number. Add percent (%) symbol at the end of the value to work as a multiplier.  
   Example:  
   `BURN_RATE: 15.0`  
   `DODGE_RATE: -10.0`  
   `CRITICAL_RATE: 50.0%`
 
 - **additional-damage**: Damage Types  
-  Damage types can be found here. Add percent (%) symbol at the end of the value to work as a multiplier.  
+  Damage types can be found [here](damage.yml). Add percent (%) symbol at the end of the value to work as a multiplier.  
   Example:  
   `physical: 10.0`  
   `fire: 10.0%`
 
 - **defense-ignoring**: Defense Types  
-  Defense types can be found here. Defense applies to the enemy as a negative value. If you want to ADD defense to the enemy, put a NEGATIVE value. Add percent (%) symbol at the end of the value to work as a multiplier.  
+  Defense types can be found [defense](defense.yml). Defense applies to the enemy as a negative value. If you want to ADD defense to the enemy, put a NEGATIVE value. Add percent (%) symbol at the end of the value to work as a multiplier.  
   Example:  
   `physical: 10%`
 
 - **on-fly-actions**: Actions Config  
-  Action Executors, Action Conditions, Target Selectors, Action and Target Selectors.  
+  [Action Executors](action-executors), [Action Conditions](action-conditions), [Target Selectors](target-selectors), [Action Target Parameters](action-target-parameters).  
   Example:  
   `[PARTICLE_SIMPLE] ~name: SMOKE_NORMAL; ~amount: 1; ~offset:0,0,0; ~speed: 0; ~target: self;`
 
 - **on-hit-actions**: Actions Config  
-  Action Executors, Action Conditions, Target Selectors, Action and Target Selectors.  
+  [Action Executors](action-executors), [Action Conditions](action-conditions), [Target Selectors](target-selectors), [Action Target Parameters](action-target-parameters).  
   Example:  
   `[PARTICLE_SIMPLE] ~name: EXPLOSION_LARGE; ~offset:2,2,2; ~speed: 0.1; ~amount: 50; ~target: self;`  
   `[SOUND] ~name: ENTITY_GENERIC_EXPLODE; ~target: all;`  
