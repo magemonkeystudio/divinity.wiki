@@ -2,7 +2,7 @@
 
 This section provides a brief overview of the setup process for using the Fusion plugin on your Minecraft server. It outlines the initial steps you need to take to get started..
 
-* Getting Started
+* [Getting Started](getting-started)
   * Install Fusion on your Minecraft server.
   * Ensure the plugin is initialized properly.
 
