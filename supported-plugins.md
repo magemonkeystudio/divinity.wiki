@@ -10,6 +10,7 @@
 * The 2 stats that support Divinity's custom damage are:
   * `rpgdamage-<damage>`
   * `rpgdefense-<defense>`
+#### Example Usage
 <pre>
   stats:
     rpgdamage-cold: 'v(a*.05+1)'
