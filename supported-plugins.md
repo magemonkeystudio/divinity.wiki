@@ -42,10 +42,10 @@ compatibility:
 #### Instructions
 Follow these steps to get Divinity's items into MythicMobs.
 1. Give yourself the divinity item from in game.
-2. While holding the item, type `/mm items import <name>`
-  1. Replace `<name>` with the name you want to give it in MythicMobs
-  1. This will add the item to MythicMobs equipment folder
-  1. Now you can add it to your MythicMobs files under equipment.
+1. While holding the item, type `/mm items import <name>`
+1. Replace `<name>` with the name you want to give it in MythicMobs
+1. This will add the item to MythicMobs equipment folder
+1. Now you can add it to your MythicMobs files under equipment.
 ## Leveled Mobs
 LevelledMobs can be used for the level plugin hook within `plugins/divinity/engine.yml` file.
 <pre>
