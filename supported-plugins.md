@@ -17,9 +17,37 @@
     rpgdefense-chaos 'v(a*.05+1)'
 </pre>
 ## McMMO
+* The level system supports McMMO power level in the `plugins/divinity/engine.yml` file.
+* Set the `player-level-plugin` to McMMO.
+## Example Usage
+<pre>
+compatibility:
+  player-level-plugin: McMMO
+  player-class-plugin: Fabled
+  mob-level-plugin: MythicMobs
+</pre>
 ## MythicMobs
+* The mob level system supports MythicMobs in the `plugins/divinity/engine.yml` file.
+* Set the `mob-level-plugin` to MythicMobs.
+### Example Usage
+<pre>
+compatibility:
+  player-level-plugin: McMMO
+  player-class-plugin: Fabled
+  mob-level-plugin: MythicMobs
+</pre> 
+### Weapons & Armor
+* Allow mobs from MythicMobs to wear and use armor and weapons from Divinity
+* This allows MythicMobs to use the stats from the items created in Divinity
+#### Instructions
+Follow these steps to get Divinity's items into MythicMobs.
+1. Give yourself the divinity item from in game.
+2. While holding the item, type `/mm items import <name>`
+1. 1. Replace `<name>` with the name you want to give it in MythicMobs
+1. 1. This will add the item to MythicMobs equipment folder
+1. 1. Now you can add it to your MythicMobs files under equipment.
 ## Leveled Mobs
-LevelledMobs can be used for the level plugin hook within `plugins/divinity.engine.yml`
+LevelledMobs can be used for the level plugin hook within `plugins/divinity/engine.yml` file.
 <pre>
 compatibility:
   player-level-plugin: LevelledMobs
