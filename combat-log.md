@@ -2,7 +2,7 @@
 
 | **COMMAND**            | **ARGUMENTS**                       | **DESCRIPTION**                  | **PLAYER ONLY** | **PERMISSIONS**                         |
 |------------------------|-------------------------------------|----------------------------------|----------------|-----------------------------------------|
-| `/combat log`          | -                                   | Displays latest combat logs.     | Yes            | `quantumrpg.combatlog.cmd.log`          |
+| `/combat log`          | -                                   | Displays latest combat logs.     | Yes            | `divinity.combatlog.cmd.log`          |
 
 ---
 
@@ -10,8 +10,8 @@
 
 | **PERMISSION**                     | **DESCRIPTION**                             |
 |------------------------------------|---------------------------------------------|
-| `quantumrpg.combatlog`             | Full access to CombatLog module.            |
-| `quantumrpg.combatlog.cmd`         | Access to all CombatLog commands.           |
+| `divinity.combatlog`             | Full access to CombatLog module.            |
+| `divinity.combatlog.cmd`         | Access to all CombatLog commands.           |
 
 ---
 
