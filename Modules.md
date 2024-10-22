@@ -1,23 +1,23 @@
-* Arrows
-* Consumables
-* Combat Log
-* Custom Items
-* Dismantle
-* Drops
-* Essences
-* Extractor
-* Fortify
-* Gems
-* Identify
-* Item Generator
-* Item Hints
-* Loot
-* Magic Dust
-* Money
-* Party
-* Refine
-* Repair
-* Runes
-* Sell
-* Sets
-* Soulbound
+* [Arrows](arrows)
+* [Consumables](consumables)
+* [Combat Log](combat-log)
+* [Custom Items](custom-items)
+* [Dismantle](dismantle)
+* [Drops](drops)
+* [Essences](essences)
+* [Extractor](extractor)
+* [Fortify](fortify)
+* [Gems](gems)
+* [Identify](identify)
+* [Item Generator](item-generator)
+* [Item Hints](item-hints)
+* [Loot](loot)
+* [Magic Dust](magic-dust)
+* [Money](money)
+* [Party](party)
+* [Refine](refine)
+* [Repair](repair)
+* [Runes](runes)
+* [Sell](sell)
+* [Sets](sets)
+* [Soulbound](soulbound)
