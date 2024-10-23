@@ -1,3 +1,5 @@
+The money module is used in the [drops](drops) module for giving money when kill mobs.
+
 ## Settings.yml
 ```yaml
 command-aliases: moneymodule
