@@ -44,13 +44,13 @@ item-format:
   name: '%TIER_COLOR%%ITEM_NAME% %ITEM_LEVEL_ROMAN%'
   lore:
   - '%ITEM_LORE%'
-
-Item Options
-
-    [Flags](https://web.archive.org/web/20220829170922/https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html): Flags that hide certain values on your items, used with the flag option
-
-Item Example
-
+```
+---
+## Item Options
+* [Flags](https://web.archive.org/web/20220829170922/https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html): Flags that hide certain values on your items, used with the flag option
+---
+## Item Example
+```yaml
 # Item name.
 # Placeholders:
 # - %prefix_tier% - Random prefix depends on item Tier.
