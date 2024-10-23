@@ -1,4 +1,4 @@
-If you are using Fabled, I highly recommend using Fabled Parties, it comes with more features.
+If you are using Fabled, I highly recommend using [Fabled](https://www.spigotmc.org/resources/fabled-addon-fabled-parties-by-magemonkey-studio-formerly-proskillapi-parties.96932/). It has built in support for Divinity with additional features.
 
 ## Commands
 
