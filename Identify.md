@@ -43,8 +43,9 @@ item-format:
   lore:
   - '%ITEM_LORE%'
 ```
-Item Example
-
+---
+## Item Example
+```yaml
 name: '&kUndentified Item'
 # Placeholders:
 # - %tome-name% - Name of the identify tome(s) that are applicable to this item.
@@ -120,8 +121,10 @@ uses-by-level:
   '1': 1 # 1 charge at 1 level.
   '2': 3 # 3 charges at 2 levels 2-4.
   '5': 10 # 10 charges at level 5
-
-Tome Example
+```
+---
+## Tome Example
+```yaml
 
 material: ENCHANTED_BOOK
 name: Identify Tome %ITEM_LEVEL_ROMAN%
@@ -217,3 +220,4 @@ target-requirements:
   # Tier requirement.
   # Provide Tier Identifier.
   tier: common
+```
