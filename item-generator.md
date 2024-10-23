@@ -1,3 +1,6 @@
+## Overview
+The item generator use an in game editor to create your items. Simply use the **`/itemgenerator create <id>`** and the **`/itemgenerator edit <id>`** commands to get started.
+
 ## Commands
 
 | COMMAND            | ARGUMENTS                     | DESCRIPTION                 | P | PERM              |
