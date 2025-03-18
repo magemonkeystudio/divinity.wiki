@@ -255,6 +255,11 @@ bonuses-by-level:
       VAMPIRISM: 1.0
     damage-types: {}
     defense-types: {}
+    skills:
+      Vampire:
+        level: 3
+        lore-format:
+        - '&cSuck the blood of your enemies'
   '2':
     item-stats:
       VAMPIRISM: 2.0
