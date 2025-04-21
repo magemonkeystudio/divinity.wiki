@@ -1,62 +1,111 @@
-## Fabled
-### Damage Mechanic
-* Adds support to use Divinity's custom damage within the damage mechanic.  
-* Add the `DIVIINTY_` prefix before the custom damage name.
-* Example: `DIVIINTY_cold`
-    
-![Fabled Damage Mechanic](https://i.imgur.com/e93dQmm.png)
-### Attributes
-* Custom damage from Divinity can be used within the `/plugins/fabled/attributes.yml` file.
-* The 2 stats that support Divinity's custom damage are:
-  * `rpgdamage-<damage>`
-  * `rpgdefense-<defense>`
-#### Example Usage
-<pre>
-  stats:
-    rpgdamage-cold: 'v(a*.05+1)'
-    rpgdefense-chaos 'v(a*.05+1)'
-</pre>
-## McMMO
-* The level system supports McMMO power level in the `plugins/divinity/engine.yml` file.
-* Set the `player-level-plugin` to McMMO.
-## Example Usage
-<pre>
+# 🔌 Supported Plugins
+
+Divinity provides optional support and compatibility with several popular plugins. These integrations enhance how custom stats, attributes, levels, and economy function across other systems.
+
+---
+
+## 🎯 Combat Integration
+
+### **Fabled (Attributes & Skills)**
+
+Divinity supports Fabled’s Damage Mechanic using a custom prefix:
+- Use `DIVINITY_` before your custom damage type in skill configurations.
+- Example: `DIVINITY_cold`, `DIVINITY_chaos`
+
+Divinity’s attributes can also be used in Fabled’s `attributes.yml`:
+```yaml
+stats:
+  rpgdamage-cold: 'v(a*.05+1)'
+  rpgdefense-chaos: 'v(a*.05+1)'
+```
+
+---
+
+## 🧠 Level & Class Systems
+
+### **McMMO**
+
+You can configure Divinity to use **McMMO power levels** as the player level system:
+```yaml
+compatibility:
+  player-level-plugin: McMMO
+```
+
+### **LevelledMobs**
+
+Supports mob-level scaling and access to mob level metadata:
+```yaml
+compatibility:
+  mob-level-plugin: LevelledMobs
+```
+
+### **MythicMobs**
+
+Full integration for:
+- Reading mob levels from MythicMobs
+- Equipping mobs with Divinity items
+- Applying damage values in skills
+
+You can import Divinity items into MythicMobs using:
+```
+/mm items import <itemName>
+```
+
+Then reference the imported item in your mob files.
+
+```yaml
+compatibility:
+  mob-level-plugin: MythicMobs
+```
+
+---
+
+## 💰 Economy & Trading
+
+### **Vault**
+
+Used for economy-based modules like `sell`, `repair`, and `worth.yml`. Vault must be installed to support player balance and item pricing.
+
+---
+
+## 🎨 Custom Item Packs
+
+### **ItemsAdder**  
+Prefix item materials with `ITEMSADDER_` to use ItemsAdder assets in any Divinity module.
+
+### **Oraxen**  
+Prefix item materials with `ORAXEN_` to use Oraxen custom items in modules.
+
+---
+
+## 🧩 Placeholder Support
+
+### **PlaceholderAPI**
+
+Divinity registers several placeholders automatically:
+- `%divinity_itemstat_[TYPE]%`
+- `%qrpg_damage_[TYPE]%`
+- `%qrpg_defense_[TYPE]%`
+
+See the [[Placeholders|placeholders]] page for full usage.
+
+---
+
+## 🔧 Configuration Location
+
+To enable plugin support, add the correct plugin names under `compatibility:` in `engine.yml`. Here are the supported values:
+
+- `McMMO`
+- `Fabled`
+- `LevelledMobs`
+- `MythicMobs`
+- `Vault`
+
+Example configuration:
+
+```yaml
 compatibility:
   player-level-plugin: McMMO
   player-class-plugin: Fabled
   mob-level-plugin: MythicMobs
-</pre>
-## MythicMobs
-* The mob level system supports MythicMobs in the `plugins/divinity/engine.yml` file.
-* Set the `mob-level-plugin` to MythicMobs.
-### Example Usage
-<pre>
-compatibility:
-  player-level-plugin: McMMO
-  player-class-plugin: Fabled
-  mob-level-plugin: MythicMobs
-</pre> 
-### Weapons & Armor
-* Allow mobs from MythicMobs to wear and use armor and weapons from Divinity
-* This allows MythicMobs to use the stats from the items created in Divinity
-#### Instructions
-Follow these steps to get Divinity's items into MythicMobs.
-1. Give yourself the divinity item from in game.
-1. While holding the item, type `/mm items import <name>`
-1. Replace `<name>` with the name you want to give it in MythicMobs
-1. This will add the item to MythicMobs equipment folder
-1. Now you can add it to your MythicMobs files under equipment.
-## Leveled Mobs
-LevelledMobs can be used for the level plugin hook within `plugins/divinity/engine.yml` file.
-<pre>
-compatibility:
-  player-level-plugin: LevelledMobs
-  player-class-plugin: Fabled
-  mob-level-plugin: MythicMobs
-</pre>
-## Vault
-Supports vault for the Sell module and for setting the `/plugins/divinity/worth.yml` file.
-## ItemsAdder
-When adding items to modules the material option can be prefixed with `ITEMSADDER_` to get the ItemsAdder items.
-## Oraxen
-When adding items to modules the material option can be prefixed with `ORAXEN_` to get the Oraxen items.
+```
