@@ -13,8 +13,8 @@
 
 ## 🔐 Integration & Permissions
 
-- [[Commands Reference|commands]]
-- [[Permission Nodes|permissions]]
+- [[Commands|commands]]
+- [[Permission|permissions]]
 - [[PlaceholderAPI Placeholders|placeholders]]
 - [[Supported Plugins|supported-plugins]]
 
