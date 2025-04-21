@@ -24,7 +24,6 @@
 
 - [[Common Errors & Fixes|troubleshooting]]
 - [[How to Report Bugs|reporting-bugs]]
-- [[Debug Logging|debug-mode]]
 
 ---
 
