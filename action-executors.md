@@ -1,24 +1,67 @@
-| **PREFIX**           | **DESCRIPTION**                                   | **PARAMETERS**                                       | **USAGE EXAMPLE**                                                                                                                                          |
-|----------------------|---------------------------------------------------|-----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `[ACTION_BAR]`       | Sends message to target's action bar.             | Delay, Target, Message                              | `[ACTION_BAR] ~message: &aHello, %executor%!; ~target: self;`                                                                                               |
-| `[BROADCAST]`        | Broadcasts the message.                           | Delay, Message                                      | `[BROADCAST] ~message: &aHello everyone!;`                                                                                                                  |
-| `[BURN]`             | Burns the target.                                 | Delay, Target, Duration                             | `[BURN] ~duration: 100; ~target: pigs;`                                                                                                                     |
-| `[COMMAND_PLAYER]`   | Executes a command by action executor.            | Delay, Target, Message                              | `[COMMAND_PLAYER] ~message: smite %target%; ~target: players;`                                                                                              |
-| `[COMMAND_CONSOLE]`  | Executes a command by console.                    | Delay, Target, Message                              | `[COMMAND_CONSOLE] ~message: smite %target%; ~target: players;`                                                                                             |
-| `[COMMAND_OP]`       | Executes a command by action executor as OP.      | Delay, Target, Message                              | `[COMMAND_OP] ~message: smite %target%; ~target: players;`                                                                                                  |
-| `[DAMAGE]`           | Damages the target.                               | Delay, Target, Amount                               | `[DAMAGE] ~amount: 10; ~target: pigs;` - Will do additional 10 damage + executor's damage. <br> `[DAMAGE] ~amount: 50%; ~target: all;` - Will do 50% damage. |
-| `[FIREWORK]`         | Launch firework at the target location.           | Delay, Target                                       | `[FIREWORK] ~target: self; ~delay: 20;`                                                                                                                     |
-| `[HOOK]`             | Hooks target to the executor.                     | Delay, Target                                       | `[HOOK] ~target: pigs;`                                                                                                                                     |
-| `[MESSAGE]`          | Sends message to target.                          | Delay, Target, Message                              | `[MESSAGE] ~message: &cYo, %target%; ~target: players;`                                                                                                     |
-| `[LIGHTNING]`        | Summons lightning at the target location.         | Delay, Target                                       | `[LIGHTNING] ~target: pigs;`                                                                                                                                |
-| `[PARTICLE_SIMPLE]`  | Creates simple particle effect.                   | Delay, Target, Name, Offset, Speed, Amount          | `[PARTICLE_SIMPLE] ~name: REDSTONE; ~offset: 0.1,0.1,0.1; ~speed: 0.1; ~amount: 30; ~target: pigs;`                                                         |
-| `[PARTICLE_LINE]`    | Draws a particle line to the target entity/block. | Delay, Target, Name, Offset, Speed, Amount          | `[PARTICLE_LINE] ~name: REDSTONE; ~offset: 0,0,0; ~speed: 0; ~amount: 10;`                                                                                  |
-| `[PARTICLE_PULSE]`   | Creates a pulse particle around the target.       | Delay, Target, Name                                 | `[PARTICLE_PULSE] ~name: REDSTONE-CRIT_MAGIC; ~target: self;`                                                                                               |
-| `[POTION]`           | Adds a potion effect to target.                   | Delay, Target, Duration, Amount                     | `[POTION] ~name: JUMP; ~amount: 2; ~duration: 300; ~target: self;`                                                                                          |
-| `[PROGRESS_BAR]`     | Launch projectile to the target.                  | Delay, Target, Title, SubTitle, Duration, Colors    | `[PROGRESS_BAR] ~title: &cBar; ~subtitle: •; ~color-empty: &7; ~color-fill: &c; ~duration: 200; ~target: self;`                                              |
-| `[PROJECTILE]`       | Sends message to target.                          | Delay, Target, Name, Speed                          | `[PROJECTILE] ~name: ARROW; ~speed: 3.5; ~target: around;`                                                                                                  |
-| `[SOUND]`            | Plays sound to the target.                        | Delay, Target, Name                                 | `[SOUND] ~name: ENTITY_WOLF_AMBIENT; ~target: around;`                                                                                                      |
-| `[TAKE_MANA]`        | Attempt to consume target's mana.                 | Delay, Target, Amount                               | `[TAKE_MANA] ~amount: 10; ~target: self;` <br> `[TAKE_MANA] ~amount: 20%; ~target: around;`                                                                 |
-| `[TELEPORT]`         | Teleports target to the specified location.       | Delay, Target, Location                             | `[TELEPORT] ~location: world,25,10,25; ~target: self;` <br> `[TELEPORT] ~location: %executor.world%,%executor.x%,%executor.y%,%executor.z%; ~target: around;`|
-| `[THROW]`            | Throws target away from the executor.             | Delay, Target                                       | `[THROW] ~target: around; ~delay: 10;`                                                                                                                      |
-| `[TITLES]`           | Sends titles to the target.                       | Delay, Target, Title, SubTitle, Fade In, Stay, Fade Out | `[TITLES] ~title: &cTitle Text!; ~subtitle: &6SubTitle Text!; ~fadeIn: 10; ~stay: 50; ~fadeOut: 10; ~target: self;`                                          |
+# ⚡ Action Executors
+
+Action executors define the effects that will run when an action is triggered. These effects range from particles and damage to running commands or showing messages.
+
+Each executor is written in the form:
+```yaml
+[ACTION_TYPE] ~key: value; ~key2: value; ~target: selector;
+```
+
+---
+
+## 📜 Full List of Executors
+
+These action types are built into the Codex engine and available in all Divinity modules:
+
+| Executor | Description |
+|----------|-------------|
+| `ACTION_BAR` | Sends an action bar message to a player. |
+| `BROADCAST` | Sends a message to the entire server. |
+| `BURN` | Sets entities on fire. |
+| `DAMAGE` | Deals direct damage to a target. |
+| `HEALTH` | Heals or harms HP by a fixed amount. |
+| `MESSAGE` | Sends a direct chat message to a player. |
+| `COMMAND_PLAYER` | Makes the executor run a command. |
+| `COMMAND_CONSOLE` | Runs a command as the server console. |
+| `COMMAND_OP` | Temporarily grants OP to execute a command. |
+| `FIREWORK` | Spawns a random firework at the target location. |
+| `HOOK` | Used to trigger internal plugin hooks (dev use). |
+| `LIGHTNING` | Strikes lightning at the target location. |
+| `PARTICLE_SIMPLE` | Displays a simple particle effect. |
+| `POTION` | Applies potion effects to a target. |
+| `PROGRESS_BAR` | Animates a progress bar visually. |
+| `PROJECTILE` | Spawns and shoots a projectile (e.g., arrow, fireball). |
+| `THROW` | Launches an entity from its current position. |
+| `SATURATION` | Adds food saturation to players. |
+| `HUNGER` | Restores player hunger. |
+| `SOUND` | Plays a sound at the target location. |
+| `TELEPORT` | Teleports the target to a location. |
+| `TITLES` | Displays title and subtitle messages. |
+| `GOTO` | Jumps to another named action sequence. |
+
+---
+
+## 🧪 Example
+
+```yaml
+action-executors:
+  - '[DAMAGE] ~amount: -50%; ~target: near;'
+  - '[PARTICLE_SIMPLE] ~name: EXPLOSION_LARGE; ~target: self;'
+  - '[TITLES] ~title: &aSuccess; ~subtitle: &fIt worked!; ~target: self;'
+```
+
+---
+
+## 🛠 Tips
+
+- Most executors require a `~target:` parameter — e.g. `~target: self`, `~target: near`
+- You can chain multiple actions in a single event trigger.
+- Use `~delay:` to delay execution (measured in ticks).
+
+---
+
+## 🔗 Related
+
+- [[Actions Config|actions-config]]
+- [[Action Conditions|action-conditions]]
+- [[Target Selectors|target-selectors]]
