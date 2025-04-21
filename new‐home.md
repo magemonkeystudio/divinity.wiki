@@ -8,8 +8,6 @@
 
 - [[Installation & Setup|Getting-Started]]
 - [[Understanding Data Storage|data-db]]
-- [[Engine Settings|engine-yml]]
-- [[Item Worth System|worth-yml]]
 
 ---
 
