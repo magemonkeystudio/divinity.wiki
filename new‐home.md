@@ -7,7 +7,6 @@
 ## 📘 Getting Started
 
 - [[Installation & Setup|Getting-Started]]
-- [[Configuration Overview|config-yml]]
 - [[Understanding Data Storage|data-db]]
 - [[Engine Settings|engine-yml]]
 - [[Item Worth System|worth-yml]]
