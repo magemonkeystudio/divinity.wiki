@@ -40,12 +40,12 @@
 ## 🗃️ Configuration Files
 
 ### Root Files
-- [[config.yml|config-yml]]
+- **config.yml**
   - [[divinity|config-divinity]]
   - [[data|config-data]]
   - [[tiers|config-tiers]]
   - [[modules|config-modules]]
-  - [[Item Definitions|config-item-definitions]]
+  - [[Item Definitions (Sub-Types & Groups)|config-item-definitions]]
   - [[core|config-core]]
 - [[data.db|data-db]]
 - [[engine.yml|engine-yml]]
@@ -68,3 +68,4 @@
 - [[gui.profiles.yml|profiles-gui-profiles]]
 - [[gui.settings.yml|profiles-gui-settings]]
 - [[settings.yml|profiles-settings]]
+
