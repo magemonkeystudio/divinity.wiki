@@ -82,7 +82,7 @@ You can safely replace `physical` with your own custom types if you prefer, but 
 
 | Setting                   | Description |
 |---------------------------|-------------|
-| `priority`                | Determines evaluation order. Higher priority types override lower ones when multiple apply. |
+| `priority`                | Controls which damage type takes effect when multiple types are applicable. The one with the highest priority is chosen and all others are ignored. |
 | `attached-damage-causes` | Maps Bukkit `DamageCause`s (e.g., FIRE, LAVA) to this damage type. |
 | `on-hit-actions`          | Triggers actions when this damage type is dealt. |
 | `biome-damage-modifier`   | Multiplier for this damage based on biome. |
