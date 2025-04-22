@@ -76,5 +76,3 @@ EXP_POTION:
 - To disable a type, just set `enabled: false`.
 
 ---
-
-Ready for the next file? I can continue with `damage.yml`, `defense.yml`, or any other in `item_stats/`. Just say the word!
