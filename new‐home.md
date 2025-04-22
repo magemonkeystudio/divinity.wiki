@@ -48,7 +48,13 @@
   - [[Item Definitions (Sub-Types & Groups)|config-item-definitions]]
   - [[core|config-core]]
 - [[data.db|data-db]]
-- [[engine.yml|engine-yml]]
+- **engine.yml**
+  - [[packets|engine-packets]]
+  - [[compatibility|engine-compatibility]]
+  - [[performance|engine-performance]]
+  - [[attributes|engine-attributes]]
+  - [[combat|engine-combat]]
+  - [[lore|engine-lore]]
 - [[worth.yml|worth-yml]]
 
 ### 📁 item_stats/
