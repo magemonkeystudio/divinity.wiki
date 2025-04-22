@@ -72,7 +72,7 @@ EXP_POTION:
 ## 💬 Notes
 
 - This file supports any Bukkit `Projectile` entity (e.g. `FIREBALL`, `EGG`, etc.).
-- Custom weapons or wands can reference these types using `set ammo <type>` in commands.
+- Ammo types are assigned through the **Item Generator module** when creating custom weapons.
 - To disable a type, just set `enabled: false`.
 
 ---
