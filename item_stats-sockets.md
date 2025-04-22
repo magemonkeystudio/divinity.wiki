@@ -110,5 +110,6 @@ SCROLL:
 
 - `%value%` is dynamically replaced with the socket content when filled.
 - `%name%` and `%TIER_COLOR%` are tier-based placeholders used in socket lore.
+  - `%TIER_COLOR%` is defined in the `tiers` section of `engine.yml` and determines the color used for sockets of each rarity.
 - Sockets are matched with insertable items using the `target-requirements.socket` field.
 - The actual socketing behavior (e.g., success rates, failure handling, GUI layout) is managed by the **socketing module configuration**, not this file.
