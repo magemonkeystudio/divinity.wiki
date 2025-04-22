@@ -9,34 +9,53 @@ Damage types are assigned via the `DAMAGE` stat on items or abilities and can in
 ## 🧾 Default Damage Types
 
 ```yaml
-_vanilla_generic:
-  priority: 50
-  name: 'Generic'
-  format: '&6⚔ %name%: &f%value% %condition%'
-  attached-damage-causes:
-    - DROWNING
-    - STARVATION
-    - SUFFOCATION
-    - SUICIDE
-    - THORNS
-    - VOID
-  on-hit-actions: { }
-  biome-damage-modifier: { }
-  entity-type-modifier: { }
-  mythic-mob-faction-modifier: { }
-
 physical:
-  priority: 1000
-  name: Physical Damage
-  format: '&6⚔ %name%: &f%value% %condition%'
-  attached-damage-causes: [ ]
-  on-hit-actions: { }
-  biome-damage-modifier:
-    PLAINS: 1.0
-  entity-type-modifier:
-    PIG: 1.0
-  mythic-mob-faction-modifier:
-    faction: 1.0
+  priority: 100
+  name: Physical Defense
+  format: '&6â–¸ %name%: &f%value% %condition%'
+  block-damage-types:
+    - physical
+  protection-factor: 0.8
+
+magical:
+  priority: 10
+  name: Magical Defense
+  format: '&dâ–¸ %name%: &f%value% %condition%'
+  block-damage-types:
+    - magical
+  protection-factor: 0.8
+
+fire:
+  priority: 10
+  name: Fire Defense
+  format: '&câ–¸ %name%: &f%value% %condition%'
+  block-damage-types:
+    - fire
+  protection-factor: 0.8
+
+poison:
+  priority: 10
+  name: Poison Defense
+  format: '&aâ–¸ %name%: &f%value% %condition%'
+  block-damage-types:
+    - poison
+  protection-factor: 0.8
+
+water:
+  priority: 10
+  name: Water Defense
+  format: '&9â–¸ %name%: &f%value% %condition%'
+  block-damage-types:
+    - water
+  protection-factor: 0.8
+
+wind:
+  priority: 10
+  name: Wind Defense
+  format: '&7â–¸ %name%: &f%value% %condition%'
+  block-damage-types:
+    - wind
+  protection-factor: 0.8
 ```
 
 ---
