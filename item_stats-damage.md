@@ -137,4 +137,3 @@ your_custom_type:
   mythic-mob-faction-modifier: {}
 ```
 
-Let me know when you're ready for `defense.yml` or want to break down how each damage config setting functions in detail.
