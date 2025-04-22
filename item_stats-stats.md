@@ -83,14 +83,16 @@ Key attributes:
 
 ---
 
+---
+
 ### **BLEED_RATE**
 - **Description:** Chance to apply a bleeding effect to the target.
-- **Behavior:** Inflicts damage over time. Controlled by the `settings` block:
-```yaml
-  settings:
-    damage: '%damage% * 0.5'
-    of-max-health: false
-    duration: 10.0
+- **Behavior:** Inflicts damage over time if the chance succeeds. The damage and duration are controlled by internal settings:
+  - **Damage:** 50% of the original hit (can be customized).
+  - **Duration:** 10 seconds.
+  - **Scales with:** The original attack's damage (not max health).
+- **Capacity:** 75%
+
 ```
 
 - **Damage:** 50% of the original hit unless overridden.  
