@@ -45,7 +45,7 @@ physical:
 
 ### 🔸 `_vanilla_generic`
 
-This type is used to **catch and categorize default Minecraft damage causes** that aren't triggered through items, like:
+This type is used to **catch and categorize specific vanilla Minecraft damage sources** that are not caused by items, such as:
 
 - DROWNING  
 - STARVATION  
@@ -54,9 +54,9 @@ This type is used to **catch and categorize default Minecraft damage causes** th
 - THORNS  
 - VOID  
 
-Divinity automatically assigns `_vanilla_generic` when these types of damage occur, so you can still scale, log, or respond to them with lore or actions.
+Divinity automatically assigns `_vanilla_generic` only when these exact `DamageCause` values are triggered, as defined in its `attached-damage-causes`.
 
-> This damage type acts as a **bridge between Bukkit's default `DamageCause`s and Divinity’s custom system**. It ensures non-item-based damage is still represented in a consistent way.
+> This damage type acts as a **bridge between a limited set of Bukkit `DamageCause`s and Divinity’s custom system**. It ensures non-item-based damage like environmental effects or self-harm can still be tracked, displayed, and modified through Divinity.
 
 ---
 
