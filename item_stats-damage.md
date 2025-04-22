@@ -93,7 +93,7 @@ You can safely replace `physical` with your own custom types if you prefer, but 
 
 ## ➕ Example Custom Damage Type
 
-````yaml
+```yaml
 shadow:
   priority: 200
   name: Shadow Damage
