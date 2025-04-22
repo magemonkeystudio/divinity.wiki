@@ -39,6 +39,34 @@
 
 ## 🗃️ Configuration Files
 
+---
+
+## 🧩 Modules
+
+- [[arrows|module-arrows]]
+- [[combat_log|module-combat_log]]
+- [[consumables|module-consumables]]
+- [[custom_items|module-custom_items]]
+- [[dismantle|module-dismantle]]
+- [[drops|module-drops]]
+- [[essences|module-essences]]
+- [[extractor|module-extractor]]
+- [[fortify|module-fortify]]
+- [[gems|module-gems]]
+- [[identify|module-identify]]
+- [[item_generator|module-item_generator]]
+- [[item_hints|module-item_hints]]
+- [[loot|module-loot]]
+- [[magic_dust|module-magic_dust]]
+- [[money|module-money]]
+- [[party|module-party]]
+- [[refine|module-refine]]
+- [[repair|module-repair]]
+- [[runes|module-runes]]
+- [[sell|module-sell]]
+- [[sets|module-sets]]
+- [[soulbound|module-soulbound]]
+
 ### Root Files
 - **config.yml**
   - [[divinity|config-divinity]]
