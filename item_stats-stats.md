@@ -13,8 +13,6 @@ Each stat entry supports formatting, capacity limits, and optional effect-specif
 - Stats can appear in lore using the provided `format`.
 - Some stats include additional behavior or formulas via a `settings` section.
 
-Key attributes:
-
 | Field      | Description |
 |------------|-------------|
 | `enabled`  | If false, the stat will be ignored entirely. |
@@ -30,7 +28,7 @@ Key attributes:
 ### **AOE_DAMAGE**
 - **Description:** Increases damage dealt by skills or attacks that hit multiple targets (area-of-effect).
 - **Behavior:** Applies a flat percentage boost to AoE-type skills or effects.
-- **Capacity:** Unlimited (`-1`).
+- **Capacity:** Unlimited (`-1`)
 
 ---
 
@@ -85,16 +83,10 @@ Key attributes:
 
 ### **BLEED_RATE**
 - **Description:** Chance to apply a bleeding effect to the target.
-- **Behavior:** Inflicts damage over time if the chance succeeds. The damage and duration are controlled by internal settings:
-  - **Damage:** 50% of the original hit (can be customized).
+- **Behavior:** Inflicts damage over time if the chance succeeds. Controlled internally by:
+  - **Damage:** 50% of the original hit.
   - **Duration:** 10 seconds.
-  - **Scales with:** The original attack's damage (not max health).
-- **Capacity:** 75%
-
-```
-
-- **Damage:** 50% of the original hit unless overridden.  
-- **Duration:** 10 seconds.  
+  - **Scales with:** Current damage (not max health).
 - **Capacity:** 75%
 
 ---
