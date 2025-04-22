@@ -2,7 +2,7 @@
 
 This section allows you to toggle each gameplay module on or off. Modules define major features like item socketing, rune crafting, loot generation, and more.
 
-Disabling a module will remove its configs, commands, and in-game effects.
+Disabling a module will **deactivate its functionality**, but **will not remove its config files**.
 
 ---
 
@@ -108,7 +108,5 @@ modules:
 
 ## 💬 Notes
 
-- Only the modules explicitly listed in this section are configurable.
-- If a module is removed from the list, it may default to `enabled: true`.
-- Modules may generate additional folders such as `modules/runes` or `modules/arrows`.
-
+- Disabling a module will prevent it from registering commands, listeners, or logic — but its configs will remain untouched.
+- You can safely toggle modules off for servers that don’t use certain mechanics (e.g. `party`, `sets`, or `sell`).
