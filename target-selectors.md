@@ -1,5 +1,43 @@
-| **PREFIX**      | **DESCRIPTION**                               | **PARAMETERS**                                         | **USAGE EXAMPLE**                                                                                         |
-|-----------------|-----------------------------------------------|-------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
-| `[FROM_SIGHT]`  | Selects the target from executor's sight.      | Distance, Allow Self, Attackable, Entity Type, Entity Health, Party Member | `[FROM_SIGHT] ~distance: 25; ~entity-type: zombie;`                                                         |
-| `[RADIUS]`      | Selects the target within specified radius.    | Distance, Allow Self, Attackable, Entity Type, Entity Health, Party Member | `[RADIUS] ~distance: 5; ~attackable: true; ~allow-self: false;`                                             |
-| `[SELF]`        | Selects the executor as a target.              | Entity Health, Party Member                           | `[SELF] ~entity-health: >50%; ~party-member: false;`                                                        |
+# 🎯 Target Selectors
+
+Target selectors define *which entities* the action or condition will apply to. They are declared using bracketed types like `[RADIUS]` or `[SELF]`.
+
+---
+
+## 🎯 Built-In Selectors
+
+| Selector | Description |
+|----------|-------------|
+| `[SELF]` | Selects the player or entity that triggered the action |
+| `[RADIUS]` | Selects nearby entities within a given distance |
+| `[FROM_SIGHT]` | Selects the first entity in line of sight |
+
+---
+
+## 📐 Example
+
+```yaml
+target-selectors:
+  near:
+    - '[RADIUS] ~distance: 5; ~attackable: true; ~party-member: false;'
+  self:
+    - '[SELF]'
+```
+
+This example defines two groups of targets: all attackable entities nearby, and the player themselves.
+
+---
+
+## 🛠 Tips
+
+- Use `~distance:` to limit `[RADIUS]` range.
+- Use `~attackable: true` to filter enemies only.
+- `[FROM_SIGHT]` simulates a "raycast" to detect what the player is looking at.
+
+---
+
+## 🔗 Related
+
+- [[Action Executors|action-executors]]
+- [[Action Conditions|action-conditions]]
+- [[Action Target Parameters|action-target-parameters]]
