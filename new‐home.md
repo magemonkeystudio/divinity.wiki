@@ -41,6 +41,12 @@
 
 ### Root Files
 - [[config.yml|config-yml]]
+  - [[divinity|config-divinity]]
+  - [[data|config-data]]
+  - [[tiers|config-tiers]]
+  - [[modules|config-modules]]
+  - [[Item Definitions|config-item-definitions]]
+  - [[core|config-core]]
 - [[data.db|data-db]]
 - [[engine.yml|engine-yml]]
 - [[worth.yml|worth-yml]]
