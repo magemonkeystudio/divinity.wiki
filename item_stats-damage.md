@@ -8,7 +8,7 @@ Damage types are assigned via the `DAMAGE` stat on items or abilities and can in
 
 ## 🧾 Default Damage Types
 
-````yaml
+```yaml
 _vanilla_generic:
   priority: 50
   name: 'Generic'
