@@ -83,8 +83,6 @@ Key attributes:
 
 ---
 
----
-
 ### **BLEED_RATE**
 - **Description:** Chance to apply a bleeding effect to the target.
 - **Behavior:** Inflicts damage over time if the chance succeeds. The damage and duration are controlled by internal settings:
