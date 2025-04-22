@@ -111,7 +111,7 @@ You can safely replace `physical` with your own custom types if you prefer, but 
 ---
 
 ## ➕ Example Custom Damage Type
-> - `physical` is the **default fallback** used whenever damage is applied that does **not come from a defined Divinity damage type**. If no custom type is specified by the item, skill, or effect, Divinity will treat it as `physical` damage.  
+> `physical` is the **default fallback** used whenever damage is applied that does **not come from a defined Divinity damage type**. If no custom type is specified by the item, skill, or effect, Divinity will treat it as `physical` damage.  
 
 ```yaml
 shadow:
