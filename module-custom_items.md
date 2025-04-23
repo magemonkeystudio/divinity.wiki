@@ -60,9 +60,9 @@ tier: veryraremetals
 
 ---
 
-## 🧾 `item-flags` Reference
+## 🧾 item-flags Reference
 
-Use any combination of the following:
+You can use any combination of the following flags to hide item metadata or visual indicators:
 
 - `HIDE_ATTRIBUTES`
 - `HIDE_ENCHANTS`
@@ -72,7 +72,10 @@ Use any combination of the following:
 - `HIDE_DYE`
 - `HIDE_ARMOR_TRIM`
 - `HIDE_ADDITIONAL_TOOLTIP`
-- `'*'` to hide all supported flags
+- `'*'` — hide all applicable flags
+
+For a full list and explanation of available flags, see the official Spigot documentation:  
+🔗 [Spigot ItemFlag Enum Reference](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html)
 
 ---
 
