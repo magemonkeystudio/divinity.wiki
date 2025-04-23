@@ -62,6 +62,9 @@ tier: veryraremetals
 
 ## 🧾 item-flags Reference
 
+For a full list and explanation of available flags, see the official Spigot documentation:  
+🔗 [Spigot ItemFlag Enum Reference](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html)
+
 You can use any combination of the following flags to hide item metadata or visual indicators:
 
 - `HIDE_ATTRIBUTES`
@@ -73,9 +76,6 @@ You can use any combination of the following flags to hide item metadata or visu
 - `HIDE_ARMOR_TRIM`
 - `HIDE_ADDITIONAL_TOOLTIP`
 - `'*'` — hide all applicable flags
-
-For a full list and explanation of available flags, see the official Spigot documentation:  
-🔗 [Spigot ItemFlag Enum Reference](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html)
 
 ---
 
