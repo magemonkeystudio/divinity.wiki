@@ -1,47 +1,43 @@
 # 🛡️ Editor: Defense Types
 
-The **Defense Types** editor option allows you to define what types of defense the item provides. These are custom, user-defined types that reduce incoming damage based on type (e.g., `Slashing`, `Fire`, `Cold`).
-
-Defense types are manually configured, and this editor option controls **which defenses can roll** on a given item.
+The **Defense Types** editor option allows you to assign resistances to specific types of incoming damage (e.g., `Fire`, `Poison`, `Slashing`). These defense types are user-defined and offer flexible customization.
 
 ---
 
 ## 📁 Where Defense Types Are Defined
 
-All custom defense types are configured in:
+Defense types are configured in:
 
 ```
 plugins/Divinity/item_stats/defense.yml
 ```
 
-➡️ For full setup instructions, see: [[item_stats-defense]]
+➡️ For setup details, see: [[item_stats-defense]]
+
+### 📄 Example (defense.yml)
+
+```yaml
+slashing:
+  priority: 100
+  name: Slashing Defense
+  format: ' &7Gives %value% %name%'
+  block-damage-types:
+  - slashing
+  protection-factor: 0.7
+```
 
 ---
 
 ## ⚙️ What the Editor Lets You Modify
 
-From the **Item Generator Editor**, you can:
+In the Item Generator Editor:
 
-- Add one or more defense types from your configured list.
-- Set the **chance** that each defense type rolls.
-- Define the **min/max value** for each type.
-- Enable **scaling by item level**.
-- Control how the defense values are **rounded or randomized**.
-- Set how many defense types can roll per item.
-- Customize **lore display order** with placeholders.
-
----
-
-## 🧾 Explanation of Fields
-
-| Field             | Description |
-|------------------|-------------|
-| `minimum` / `maximum` | Total number of defense types that will roll. |
-| `chance`         | % chance for this specific defense type to roll. |
-| `scale-by-level` | Multiplies the defense value by item level. |
-| `flat-range`     | If true, uses a fixed value without random range. |
-| `round`          | If true, rounds the final value to a whole number. |
-| `lore-format`    | Controls the order and appearance of defense types in item lore. |
+- Choose which defense types can roll
+- Set chance and range for each one
+- Enable level-scaling
+- Control flat-range and rounding
+- Set minimum and maximum number of defenses per item
+- Customize lore display order
 
 ---
 
@@ -98,9 +94,20 @@ defense-types:
 
 ---
 
-## 🔧 Placeholders
+## 🧾 Explanation of Fields
 
-Use placeholders in the format:
+| Field             | Description |
+|------------------|-------------|
+| `minimum` / `maximum` | Number of defense types to roll. |
+| `chance`         | % chance for each defense type to roll. |
+| `scale-by-level` | Multiplies the value by the item level. |
+| `flat-range`     | If true, no randomness — uses fixed value. |
+| `round`          | Rounds the result to whole number if true. |
+| `lore-format`    | Controls display order in item lore. |
+
+---
+
+## 🔧 Placeholders
 
 ```
 %DEFENSE_{TYPE}%
@@ -109,17 +116,14 @@ Use placeholders in the format:
 Examples:
 - `%DEFENSE_FIRE%`
 - `%DEFENSE_POISON%`
-- `%DEFENSE_SLASHING%`
-
-These are inserted based on the order in `lore-format`.
 
 ---
 
 ## 🧪 Use Case
 
-- Build themed armor with poison, water, or slashing resistance.
-- Design armor progression using damage-type protection.
-- Randomize defenses for rare or elite gear drops.
+- Create gear with elemental resistances
+- Balance PvE gear for specific encounters
+- Add unique mechanics like poison immunity
 
 ---
 
