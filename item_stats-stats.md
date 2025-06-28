@@ -1,111 +1,115 @@
-# 📊 item_stats/stats.yml
+# 📊 Editor: Item Stats
 
-This file defines all **item stats** recognized by Divinity. Stats can affect player combat, movement, survivability, and loot, and are applied automatically when items with these stats are equipped or held. Some stats are passive (e.g., max health), while others trigger conditionally (e.g., burn rate, bleed chance).
-
-Each stat entry supports formatting, capacity limits, and optional effect-specific settings.
+The **Item Stats** editor option lets you define what flat stats an item will roll when generated. These stats include things like `Critical Rate`, `Vampirism`, `Accuracy`, and more — all of which can be customized and scaled by item level.
 
 ---
 
-## 🧰 How Stats Work
+## 📁 Where Item Stats Are Defined
 
-- Stats are defined in this file and linked to attributes in the Divinity engine.
-- Most stats apply automatically based on the equipped items’ values.
-- Stats can appear in lore using the provided `format`.
-- Some stats include additional behavior or formulas via a `settings` section.
+Many core stat properties — such as formatting, scaling behavior, and display names — can be configured globally in:
 
-| Field      | Description |
-|------------|-------------|
-| `enabled`  | If false, the stat will be ignored entirely. |
-| `name`     | Display name for this stat in lore. |
-| `format`   | Controls how the stat appears in item lore. Use `%name%`, `%value%`, and `%condition%`. |
-| `capacity` | The maximum value a player can reach for this stat. `-1` means unlimited. |
-| `settings` | (Optional) Custom logic, such as damage formulas, regeneration rate, or status durations. |
+```
+plugins/Divinity/item_stats/stats.yml
+```
+
+➡️ For full customization details, see: [[item_stats-stats]]
+
+The editor controls how these predefined stats are used and generated on specific items.
 
 ---
 
-## ⚔️ Offensive Stats
+## ⚙️ What the Editor Lets You Modify
 
-### **AOE_DAMAGE**
-- **Description:** Increases damage dealt by skills or attacks that hit multiple targets (area-of-effect).
-- **Behavior:** Applies a flat percentage boost to AoE-type skills or effects.
-- **Capacity:** Unlimited (`-1`)
+From the **Item Generator Editor**, you can:
 
----
-
-### **PVP_DAMAGE**
-- **Description:** Bonus damage dealt specifically to other players.
-- **Behavior:** Applies only during PvP combat scenarios. Calculated independently of base damage.
-- **Capacity:** 200%
+- Select one or more item stats to roll.
+- Define the chance (%) that each stat appears.
+- Set a **min/max** range for the stat's base value.
+- Enable **level scaling** for each stat individually.
+- Choose to round the final value or keep decimals.
+- Control the **lore-format** for display.
 
 ---
 
-### **PVE_DAMAGE**
-- **Description:** Bonus damage dealt to non-player entities (mobs, bosses, etc.).
-- **Behavior:** Works exactly like PVP_DAMAGE but applies only to non-player targets.
-- **Capacity:** 200%
+## 📄 Example (Item Generator File)
+
+```yaml
+item-stats:
+  minimum: 1
+  maximum: 4
+  lore-format:
+    - '%ITEM_STAT_AOE_DAMAGE%'
+    - '%ITEM_STAT_CRITICAL_RATE%'
+    - '%ITEM_STAT_CRITICAL_DAMAGE%'
+    - '%ITEM_STAT_ACCURACY_RATE%'
+    - '%ITEM_STAT_DODGE_RATE%'
+    - '%ITEM_STAT_BLOCK_RATE%'
+    - '%ITEM_STAT_BLOCK_DAMAGE%'
+    - '%ITEM_STAT_LOOT_RATE%'
+    - '%ITEM_STAT_MOVEMENT_SPEED%'
+    - '%ITEM_STAT_BASE_ATTACK_SPEED%'
+    - '%ITEM_STAT_ATTACK_SPEED%'
+    - '%ITEM_STAT_MAX_HEALTH%'
+    - '%ITEM_STAT_PENETRATION%'
+    - '%ITEM_STAT_VAMPIRISM%'
+    - '%ITEM_STAT_BURN_RATE%'
+    - ''
+  list:
+    critical_rate:
+      chance: 20.0
+      scale-by-level: 1.025
+      min: 3.0
+      max: 6.25
+      flat-range: false
+      round: false
+
+    critical_damage:
+      chance: 20.0
+      scale-by-level: 1.025
+      min: 1.1
+      max: 1.25
+      flat-range: false
+      round: false
+```
 
 ---
 
-### **CRITICAL_RATE**
-- **Description:** Chance to trigger a critical strike, increasing total damage.
-- **Behavior:** Rolled during every attack or skill. If successful, CRITICAL_DAMAGE is applied.
-- **Capacity:** 100%
+## 🧠 Explanation of Fields
+
+| Field             | Description |
+|------------------|-------------|
+| `minimum` / `maximum` | Total number of stats that will roll. |
+| `chance`         | % chance for this specific stat to roll. |
+| `scale-by-level` | Multiplies the value by item level. |
+| `flat-range`     | If true, uses the raw value without randomness. |
+| `round`          | If true, rounds the final value. |
+| `lore-format`    | Defines the placeholder order shown in the lore. |
 
 ---
 
-### **CRITICAL_DAMAGE**
-- **Description:** Multiplier applied when a critical strike occurs.
-- **Behavior:** Increases the damage output of crits. Stacks with other bonuses.
-- **Capacity:** 3.5 (350%)
+## 🔧 Placeholders
+
+Use this format in your `lore-format`:
+
+```
+%ITEM_STAT_{STAT_NAME}%
+```
+
+Examples:
+- `%ITEM_STAT_CRITICAL_RATE%`
+- `%ITEM_STAT_ATTACK_SPEED%`
+- `%ITEM_STAT_LOOT_RATE%`
+
+These are auto-generated based on your `stats.yml` configuration.
 
 ---
 
-### **PENETRATION**
-- **Description:** Ignores a portion of the target's armor or defense.
-- **Behavior:** Reduces the effectiveness of damage mitigation when hitting an enemy.
-- **Capacity:** 60%
+## 🧪 Use Case
+
+- Create stat-scaling weapons without needing many separate item files.
+- Balance early- and late-game gear using `scale-by-level`.
+- Allow multiple types of stat bonuses to randomly appear on items.
 
 ---
 
-### **VAMPIRISM**
-- **Description:** Converts a portion of damage dealt into health.
-- **Behavior:** Heals the attacker for a percentage of damage dealt.
-- **Capacity:** 35%
-
----
-
-### **BURN_RATE**
-- **Description:** Chance to ignite the target, dealing damage over time.
-- **Behavior:** Triggers a fire damage-over-time effect on hit.
-- **Capacity:** 100%
-
----
-
-### **BLEED_RATE**
-- **Description:** Chance to apply a bleeding effect to the target.
-- **Behavior:** Inflicts damage over time if the chance succeeds. Controlled internally by:
-  - **Damage:** 50% of the original hit.
-  - **Duration:** 10 seconds.
-  - **Scales with:** Current damage (not max health).
-- **Capacity:** 75%
-
----
-
-### **DISARM_RATE**
-- **Description:** Chance to disarm the opponent, temporarily removing their weapon.
-- **Behavior:** Rolls a chance to trigger on hit. Requires compatibility with target handling logic.
-- **Capacity:** 25%
-
----
-
-### **RANGE**
-- **Description:** Increases the attack or skill range of a weapon or ability.
-- **Behavior:** Affects how far attacks or abilities can target or hit.
-- **Capacity:** 7.0 (blocks/meters)
-
----
-
-### **THORNMAIL**
-- **Description:** Reflects a portion of damage back to the attacker.
-- **Behavior:** Passive effect that applies return damage on being hit.
-- **Capacity:** 35%
+Return to: [[Item Generator Module|module-item_generator]]
