@@ -20,20 +20,21 @@
 
 ---
 
+## ⚙️ Actions System
+
+- [[Actions System Hub|actions-system-hub]] — Start here to understand how Divinity’s scripting engine works.
+- [[Actions Config|actions-config]]
+- [[Action Executors|action-executors]]
+- [[Action Conditions|action-conditions]]
+- [[Target Selectors|target-selectors]]
+- [[Action Target Parameters|action-target-parameters]]
+
+---
+
 ## 🛠️ Troubleshooting & Help
 
 - [[Common Errors & Fixes|troubleshooting]] — A guide to resolving the most frequently encountered issues.
 - [[How to Report Bugs|reporting-bugs]] — Provides the correct format and procedure for submitting effective bug reports.
-
----
-
-## ⚙️ Actions Guide
-
-- [[Actions Config|actions-config]] — Learn how to use Divinity's internal scripting system to create custom events.
-- [[Action Executors|action-executors]] — A list of all the commands and effects that can be triggered by an Action.
-- [[Action Conditions|action-conditions]] — A list of all the checks that can be used to control when an Action runs.
-- [[Target Selectors|target-selectors]] — Explains how to define the players or entities an Action will affect.
-- [[Action Target Parameters|action-target-parameters]] — Details the advanced options available for refining your targets.
 
 ---
 
