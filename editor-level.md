@@ -1,41 +1,36 @@
 # 🧬 Editor: Level
 
-The **Level** option sets the minimum and/or maximum level range that the item can roll with when it’s generated. This is useful for progression control and stat scaling.
+The **Level** option sets the minimum and/or maximum level range that the item can roll with when it’s generated. This is useful for controlling progression and enabling stat scaling.
 
 ## How to Use
 - Click the **Level** icon in the editor.
-- You will be prompted to input:
+- Input:
   - **Minimum Level**
   - **Maximum Level**
 
-These values define the range of levels this item can generate at.
+These values determine the valid level range when this item is generated (e.g., from a loot table, mob drop, or command).
 
-## Impact on Stat Scaling
+## Stat Scaling with Level
 
-If the item includes stats that are configured to **scale with level**, the final stat values will increase accordingly when the item is rolled at a higher level.
+If a stat on the item is configured with `scale-by-level`, its value will **increase proportionally with the item’s generated level**.
 
-For example, a stat defined like:
-```
-DAMAGE: "5 + 0.5 * LEVEL"
-```
-…would result in:
-- Level 10 → 10 damage
-- Level 40 → 25 damage
+For example:
+- An item with a base stat value and `scale-by-level: 1.0` will increase that stat by **+1 per level above 1**.
+- This is handled internally by the stat system and does not require manual formulas.
 
-This makes the Level setting essential for dynamic item scaling.
+This allows a single item definition to automatically grow in power across different level ranges.
 
 ## Use Cases
-- Lock items to a certain stage of progression.
-- Create versions of the same item for different level tiers.
-- Let stat-based formulas scale items naturally.
+- Ensure that the same template provides weaker items at low levels and stronger ones at high levels.
+- Restrict specific templates to early-game, mid-game, or endgame item pools.
 
 ## Examples
-- `min: 1`, `max: 10` → early-game version
-- `min: 40`, `max: 60` → late-game variant
+- `min: 1`, `max: 10` → early-game item
+- `min: 40`, `max: 60` → mid- to late-game item
 
 ## Tips
-- Use narrow ranges for fixed-level drops (e.g., quest rewards).
-- Use wide ranges if stat scaling is enabled and you want progression-based rolls.
-- If left blank, the item can generate at any level.
+- Leave both values blank to allow generation at any level.
+- Use narrow level windows for specific tiered rewards.
+- Pair this with `scale-by-level` in the **Stats** section to take full advantage of scaling.
 
 Return to: [[Item Generator Module|module-item_generator]]
