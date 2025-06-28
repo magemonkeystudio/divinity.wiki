@@ -1,17 +1,17 @@
-# 💥 Arrows: Explosive Arrow
+# 🎯 Arrows: Explosive Arrow
 
-This arrow detonates on impact, dealing area damage and applying stat bonuses or penalties. Designed for burst AoE combat, it's ideal for high-risk, high-reward playstyles.
+This is a sample arrow file configured for use with the **Arrows Module** in Divinity. This arrow explodes on hit, dealing area damage and playing visual effects. Arrows like this can be generated or assigned to specific bows using the [[Ammo Types|editor-ammo-types]] option in the Item Generator.
 
 ---
 
-## 📄 Full Example Configuration
+## 📂 File Overview
 
 ```yaml
 material: ARROW
 name: Explosive Arrow
 lore:
-- '&f⚔ &7Dodge Rate: &c-10%'
-- '&f⚔ &7Burn Rate: &a+15%'
+- '&f➐ &7Dodge Rate: &c-10%'
+- '&f➐ &7Burn Rate: &a+15%'
 - ''
 - '&7This arrow will &fexplode &7on'
 - '&7hit and damage all enemies in a'
@@ -28,16 +28,43 @@ bonuses-by-level:
     additional-damage:
       physical: 10%
     defense-ignoring: {}
+```
+
+---
+
+## 💥 Actions & Effects
+
+This arrow uses the **Actions System** to define behavior when flying and on hit.
+
+Refer to the [[Actions System Hub|actions-system-hub]] for syntax and explanation of the sections below.
+
+---
+
+### 🎯 `on-fly-actions`
+
+These actions play while the arrow is flying through the air.
+
+```yaml
 on-fly-actions:
   default:
     conditions:
       list: []
       actions-on-fail: 'null'
     action-executors:
-    - '[PARTICLE_SIMPLE] ~name: SMOKE_NORMAL; ~amount: 1; ~offset:0,0,0; ~speed: 0;
-      ~target: self;'
+    - '[PARTICLE_SIMPLE] ~name: SMOKE_NORMAL; ~amount: 1; ~offset:0,0,0; ~speed: 0; ~target: self;'
     target-selectors:
     - '[SELF] ~name: self;'
+```
+
+**Effect:** A small smoke trail appears as the arrow flies.
+
+---
+
+### 💣 `on-hit-actions`
+
+These actions trigger when the arrow hits a target or block.
+
+```yaml
 on-hit-actions:
   default:
     conditions:
@@ -51,41 +78,29 @@ on-hit-actions:
     - '[RADIUS] ~distance: 5; ~party-member: false; ~attackable: true; ~allow-self: false; ~name: near;'
     - '[RADIUS] ~distance: 5; ~allow-self: true; ~name: all;'
     - '[SELF] ~name: self;'
-target-requirements: {}
 ```
 
----
-
-## 🧠 Explanation of Fields
-
-| Field                   | Description |
-|-------------------------|-------------|
-| `material`              | The base item type for the projectile (e.g., `ARROW`) |
-| `name`                  | The item name shown to players |
-| `lore`                  | Tooltip description and stat indicators. Includes burn and dodge modifiers and a textual summary of the effect |
-| `tier`                  | A custom tag used for categorization, e.g., `common`, defined in `config.yml` |
-| `level`                 | Defines the minimum and maximum item level. Used in scaling calculations |
-| `bonuses-by-level`      | Stats that apply at specific item levels. Includes: |
-| — `additional-stats`    | Stat boosts/penalties (e.g., +15% burn, -10% dodge) |
-| — `additional-damage`   | Flat or % damage bonuses added to existing values |
-| — `defense-ignoring`    | Reserved for ignoring certain defenses (unused here) |
-| `on-fly-actions`        | Actions that occur while the arrow is in flight. In this case, smoke particles are shown |
-| `on-hit-actions`        | The core behavior on impact: |
-| — `PARTICLE_SIMPLE`     | Shows a large explosion particle on hit |
-| — `SOUND`               | Plays an explosion sound |
-| — `DAMAGE`              | Deals 50% of normal damage to all valid nearby entities |
-| — `target-selectors`    | Specifies targets for effects (5 block radius, enemies only) |
-| `target-requirements`   | Optional condition filters (empty in this case) |
+**Effect:**
+- Plays a large explosion particle.
+- Plays explosion sound to nearby entities.
+- Deals 50% damage to enemies within 5 blocks of the impact.
 
 ---
 
-## 💡 Usage Notes
+## 🧪 Summary of Features
 
-- The explosion damage is **percentage-based** (`-50%`), allowing it to scale with the bow or item launching the arrow.
-- `DODGE_RATE` and `BURN_RATE` affect how the user interacts with mechanics relying on those stats.
-- Damage is AoE and affects all enemies within a 5 block radius.
-- Good for aggressive, burst-heavy builds or bosses.
+| Feature                   | Description |
+|--------------------------|-------------|
+| `material`               | Sets the base item type (ARROW). |
+| `bonuses-by-level`       | Adjusts stats like dodge, burn, and damage. |
+| `on-fly-actions`         | Creates a visual smoke trail. |
+| `on-hit-actions`         | Triggers an AOE explosion with damage and sound. |
+| `tier`, `level`          | Standard rarity and level metadata. |
 
 ---
 
-Return to: [[Arrows Module|module-arrows]]
+## 📚 Related Pages
+
+- [[Arrows Module|module-arrows]]
+- [[Actions System Hub|actions-system-hub]]
+- [[Ammo Types|editor-ammo-types]]
