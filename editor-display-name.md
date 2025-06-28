@@ -19,4 +19,4 @@ The **Display Name** option allows you to customize the item's name as it appear
 - Use display names to visually differentiate rarity or power.
 - Combine with tier or stat info to add clarity.
 
-Return to: [[Item Generator Editor|item-generator-editor]]
+Return to: [[Item Generator Module|module-item_generator]]
