@@ -76,4 +76,5 @@ Each item generator has the following editable properties:
 
 ---
 
-Return to: [[Modules|modules-index]]
+Return to: [[Home|home]]
+
