@@ -18,30 +18,30 @@ plugins/Divinity/item_stats/defense.yml
 
 ---
 
-## 📄 Example (defense.yml)
+## ⚙️ What the Editor Lets You Modify
 
-```yaml
-slashing:
-  priority: 100
-  name: Slashing Defense
-  format: ' &7Gives %value% %name%'
-  block-damage-types:
-  - slashing
-  protection-factor: 0.7
-```
+From the **Item Generator Editor**, you can:
+
+- Add one or more defense types from your configured list.
+- Set the **chance** that each defense type rolls.
+- Define the **min/max value** for each type.
+- Enable **scaling by item level**.
+- Control how the defense values are **rounded or randomized**.
+- Set how many defense types can roll per item.
+- Customize **lore display order** with placeholders.
 
 ---
 
-## ⚙️ What the Editor Lets You Modify
+## 🧾 Explanation of Fields
 
-In the **Item Generator Editor**, the **Defense Types** option allows you to:
-
-- **Add new defense types** from your predefined list.
-- **Set a weight** (chance) for each type to roll.
-- **Set the minimum and maximum number of defense types** that can be selected.
-- **Control the lore format** using placeholders for each defense type.
-
-These values directly affect what kind of defensive properties the item will gain during generation.
+| Field             | Description |
+|------------------|-------------|
+| `minimum` / `maximum` | Total number of defense types that will roll. |
+| `chance`         | % chance for this specific defense type to roll. |
+| `scale-by-level` | Multiplies the defense value by item level. |
+| `flat-range`     | If true, uses a fixed value without random range. |
+| `round`          | If true, rounds the final value to a whole number. |
+| `lore-format`    | Controls the order and appearance of defense types in item lore. |
 
 ---
 
@@ -52,33 +52,74 @@ defense-types:
   minimum: 1
   maximum: 2
   lore-format:
-    - '%DEFENSE_PHYSICAL%'
+    - '%DEFENSE_POISON%'
+    - '%DEFENSE_WATER%'
+    - '%DEFENSE_WIND%'
+    - ''
     - '%DEFENSE_SLASHING%'
     - '%DEFENSE_PIERCING%'
-    - '%DEFENSE_BLUDGEONING%'
-    - '%DEFENSE_FIRE%'
-    - '%DEFENSE_COLD%'
+  list:
+    poison:
+      chance: 0.0
+      scale-by-level: 1.0
+      min: 0
+      max: 0
+      flat-range: false
+      round: false
+    water:
+      chance: 0.0
+      scale-by-level: 1.0
+      min: 0
+      max: 0
+      flat-range: false
+      round: false
+    wind:
+      chance: 0.0
+      scale-by-level: 1.0
+      min: 0
+      max: 0
+      flat-range: false
+      round: false
+    slashing:
+      chance: 0.0
+      scale-by-level: 1.0
+      min: 0
+      max: 0
+      flat-range: false
+      round: false
+    piercing:
+      chance: 0.0
+      scale-by-level: 1.0
+      min: 0
+      max: 0
+      flat-range: false
+      round: false
 ```
 
 ---
 
 ## 🔧 Placeholders
 
-Use placeholders like:
+Use placeholders in the format:
 
 ```
 %DEFENSE_{TYPE}%
 ```
 
-Example: `%DEFENSE_SLASHING%`, `%DEFENSE_FIRE%`
+Examples:
+- `%DEFENSE_FIRE%`
+- `%DEFENSE_POISON%`
+- `%DEFENSE_SLASHING%`
+
+These are inserted based on the order in `lore-format`.
 
 ---
 
 ## 🧪 Use Case
 
-- Assign frost resistance to boots.
-- Grant multiple layered defenses to rare armor.
-- Build progression systems around elemental protection.
+- Build themed armor with poison, water, or slashing resistance.
+- Design armor progression using damage-type protection.
+- Randomize defenses for rare or elite gear drops.
 
 ---
 
