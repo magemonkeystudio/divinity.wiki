@@ -15,61 +15,30 @@ To open the editor:
 ---
 
 ## 🗂️ Editor Options
-The editor GUI has **23 top-level options**, each mapped to a menu slot:
 
-| Slot | Option               | Description                                                                 |
-|------|----------------------|-----------------------------------------------------------------------------|
-| 0    | Display Name         | Sets the item’s name shown to players (supports color codes).               |
-| 1    | Material             | Selects allowed item materials and optionally assigns model data.           |
-| 2    | Custom Model Data    | Sets a numeric value used with resource packs to change item appearance.    |
-| 3    | Lore                 | Adds or edits item lore (multi-line tooltip text).                          |
-| 4    | Amount               | Sets the item stack size (1–64).                                            |
-| 5    | Level                | Defines the item’s minimum and maximum level.                               |
-| 6    | Tier                 | Assigns a tier from your configuration (e.g., Common, Rare).                |
-| 7    | Rarity               | Assigns a rarity level, useful for drop generation or loot tables.          |
-| 8    | Item Type            | Categorizes the item (e.g., weapon, armor) for filtering or bonuses.        |
-| 9    | Stats                | Adds custom stats like DAMAGE, DODGE_RATE, etc.                             |
-| 10   | Abilities            | Adds triggered abilities (e.g., on-hit effects) and configures conditions.  |
-| 11   | Requirements         | Adds usage requirements like level, class, tags, etc.                       |
-| 12   | Item Flags           | Hides specific item properties (e.g., enchantments) using item flags.       |
-| 13   | Enchantments         | Adds vanilla Minecraft enchantments and their levels.                      |
-| 14   | Attribute Modifiers  | Sets attributes (e.g., attack speed, armor) with slot and operation rules.  |
-| 15   | Potion Effects       | Applies potion effects when the item is held or worn.                      |
-| 16   | Unbreakable          | Makes the item unbreakable (true/false toggle).                             |
-| 17   | Durability           | Sets the max durability value or override.                                 |
-| 18   | Socket Groups        | Adds socket types like GEM, ESSENCE, or RUNE to the item.                   |
-| 19   | Prefixes             | Adds prefix templates to be used during item generation.                    |
-| 20   | Suffixes             | Adds suffix templates to be used during item generation.                    |
-| 21   | Tags                 | Adds internal tags used for filtering, drops, or logic rules.               |
-| 22   | Save / Confirm       | Finalizes and saves your changes to the item definition.                    |
-
-Each option has its own dedicated page:
-
-```
-## Editor Option Docs
-- [[Editor: Display Name|editor-display-name]]
-- [[Editor: Material|editor-material]]
-- [[Editor: Custom Model Data|editor-model-data]]
-- [[Editor: Lore|editor-lore]]
-- [[Editor: Amount|editor-amount]]
-- [[Editor: Level|editor-level]]
-- [[Editor: Tier|editor-tier]]
-- [[Editor: Rarity|editor-rarity]]
-- [[Editor: Item Type|editor-item-type]]
-- [[Editor: Stats|editor-stats]]
-- [[Editor: Abilities|editor-abilities]]
-- [[Editor: Requirements|editor-requirements]]
-- [[Editor: Item Flags|editor-item-flags]]
-- [[Editor: Enchantments|editor-enchantments]]
-- [[Editor: Attribute Modifiers|editor-attributes]]
-- [[Editor: Potion Effects|editor-potions]]
-- [[Editor: Unbreakable|editor-unbreakable]]
-- [[Editor: Durability|editor-durability]]
-- [[Editor: Socket Groups|editor-sockets]]
-- [[Editor: Prefixes|editor-prefixes]]
-- [[Editor: Suffixes|editor-suffixes]]
-- [[Editor: Tags|editor-tags]]
-```
+- [[Editor: Display Name|editor-display-name]] – Sets the item’s name shown to players (supports color codes).
+- [[Editor: Material|editor-material]] – Selects allowed item materials and optionally assigns model data. Supports whitelist/blacklist logic.
+- [[Editor: Custom Model Data|editor-model-data]] – Sets a numeric value used with resource packs to change item appearance.
+- [[Editor: Lore|editor-lore]] – Adds or edits item lore (multi-line tooltip text).
+- [[Editor: Amount|editor-amount]] – Sets the item stack size (1–64).
+- [[Editor: Level|editor-level]] – Defines the item’s minimum and maximum level.
+- [[Editor: Tier|editor-tier]] – Assigns a tier from your configuration (e.g., Common, Rare).
+- [[Editor: Rarity|editor-rarity]] – Assigns a rarity level, useful for drop generation or loot tables.
+- [[Editor: Item Type|editor-item-type]] – Categorizes the item (e.g., weapon, armor) for filtering or bonuses.
+- [[Editor: Stats|editor-stats]] – Adds custom stats like DAMAGE, DODGE_RATE, etc.
+- [[Editor: Abilities|editor-abilities]] – Adds triggered abilities (e.g., on-hit effects) and configures conditions.
+- [[Editor: Requirements|editor-requirements]] – Adds usage requirements like level, class, tags, etc.
+- [[Editor: Item Flags|editor-item-flags]] – Hides specific item properties (e.g., enchantments) using item flags.
+- [[Editor: Enchantments|editor-enchantments]] – Adds vanilla Minecraft enchantments and their levels.
+- [[Editor: Attribute Modifiers|editor-attributes]] – Sets attributes (e.g., attack speed, armor) with slot and operation rules.
+- [[Editor: Potion Effects|editor-potions]] – Applies potion effects when the item is held or worn.
+- [[Editor: Unbreakable|editor-unbreakable]] – Makes the item unbreakable (true/false toggle).
+- [[Editor: Durability|editor-durability]] – Sets the max durability value or override.
+- [[Editor: Socket Groups|editor-sockets]] – Adds socket types like GEM, ESSENCE, or RUNE to the item.
+- [[Editor: Prefixes|editor-prefixes]] – Adds prefix templates to be used during item generation.
+- [[Editor: Suffixes|editor-suffixes]] – Adds suffix templates to be used during item generation.
+- [[Editor: Tags|editor-tags]] – Adds internal tags used for filtering, drops, or logic rules.
+- [[Editor: Save / Confirm|editor-save]] – Finalizes and saves your changes to the item definition.
 
 ---
 
