@@ -1,104 +1,107 @@
 # 📈 Editor: Stat Bonuses
 
-The **Stat Bonuses** editor option allows you to define flat bonuses that appear in item lore and are applied during generation. These bonuses can be based on the item's **material**, the user's **class**, or always active. All bonuses appear as **separate lines in the lore**, clearly displaying any additive effects.
+The **Stat Bonuses** editor allows you to configure stat-related bonuses that are applied to an item during generation. These bonuses can depend on the item's **material** or the player's **class**, and all affect item performance in different ways.
+
+There are **three types of stat bonuses** available in the editor:
 
 ---
 
-## 🎛️ Bonus Types
+## 1️⃣ Material Modifiers
 
-When you open the editor, you'll find three sub-options:
+**Material Modifiers** increase the actual **value that is rolled** for a stat at generation time. This bonus is used in final calculations, but it is **not shown as a separate line in the item's lore**.
 
----
+Instead, it adjusts the base stat result silently behind the scenes.
 
-### 1️⃣ Material Modifiers
-
-Material Modifiers apply **directly to the rolled stat value**. The modifier is **added** to the result at the time of generation, and is **also displayed** as a separate bonus line in the item's lore.
-
-#### 🔧 Can modify:
-- Damage Types (e.g., `slashing`, `piercing`)
-- Defense Types (e.g., `block`, `resist`)
-- Item Stats (e.g., `strength`, `dexterity`)
+### 🔧 Can modify:
+- Damage Types
+- Defense Types
+- Item Stats
 - Fabled Attributes (if using the Fabled plugin)
 - Ammo Stats
 - Hand Stats
 
-#### 💡 Example
-```yaml
-material-modifiers:
-  IRON_SWORD:
-    slashing: 2
-```
+### 💡 Example
 
-If the generator rolls `Slashing: 3–4`, and the IRON_SWORD modifier is `+2`, the result becomes:
+If an item rolls:
 ```
 Slashing: 3–4
-+2 Slashing
 ```
 
-📌 This makes it easy to use a single file for a whole weapon group and let material determine relative power.
+And the material modifier for `NETHERITE_SWORD` is:
+```yaml
+slashing: 2
+```
+
+Then the final value used for gameplay will be `Slashing: 5–6`, **but the lore will still only show the adjusted range** (not the modifier separately).
+
+This is great for defining shared files across materials while letting the material control scaling.
 
 ---
 
-### 2️⃣ Material Bonuses
+## 2️⃣ Material Bonuses
 
-Material Bonuses do **not** affect the generated stat values — they simply add **an extra line in the lore**.
+**Material Bonuses** are **added to the rolled stat** during item generation **and also shown as a separate line in the item's lore**.
 
-- Ideal for flavor or passive stat flavoring.
-- Can be different from the main rolled stat.
+Unlike modifiers, these bonuses are **visibly displayed** and meant to represent passive or secondary effects based on material.
 
-#### 💡 Example
-```yaml
-material-bonuses:
-  WOODEN_AXE:
-    slashing: 1
-```
+They allow you to show added effects even if they don’t directly relate to the rolled stat.
 
-Even if the item rolls:
+### 💡 Example
+
+If an item rolls:
 ```
 Bludgeoning: 2–5
 ```
-It can still show:
+
+And the material bonus for `IRON_AXE` is:
+```yaml
+slashing: 1
 ```
+
+The lore might look like:
+```
+Bludgeoning: 2–5
 +1 Slashing
 ```
 
-This allows you to indicate subtle differences between materials without adjusting the base output.
+Material bonuses **do affect gameplay**, and the value is added on top of the base stat during use.
 
 ---
 
-### 3️⃣ Class Bonuses
+## 3️⃣ Class Bonuses
 
-Class Bonuses apply **only if the player is the matching class**. However, the bonuses will **always appear in the lore**, regardless of the holder’s class.
+**Class Bonuses** add flat bonuses that only apply when the player belongs to a matching class. These bonuses are always **visible in the lore**, even if the player holding the item doesn't meet the requirement.
 
-- If the player meets the class requirement, the bonuses are applied.
-- If not, they are shown in the lore but **have no effect**.
+The effect is only applied if the player's class matches.
 
-#### 💡 Example
+### 💡 Example
+
 ```yaml
 class-bonuses:
   Warrior:
-    blunt: 2
     strength: 1
+    blunt: 2
   Rogue:
     dexterity: 2
 ```
 
-Item lore will always show:
+In the lore, this would appear as:
 ```
-[Class: Warrior] +2 Blunt, +1 Strength  
+[Class: Warrior] +1 Strength, +2 Blunt  
 [Class: Rogue] +2 Dexterity
 ```
 
-But the bonuses will only function if the player matches the class.
+But only the matching class will benefit from the stats in combat.
 
 ---
 
 ## ✅ Use Cases
 
-- Use **Material Modifiers** to balance power across weapon types.
-- Use **Material Bonuses** for lightweight visual flair or secondary traits.
-- Use **Class Bonuses** to let shared gear behave differently for different players.
-- Centralize logic into one generator file while still providing stat diversity.
+- Use **Material Modifiers** to adjust base stats for stronger materials without cluttering the lore.
+- Use **Material Bonuses** to add flavor or secondary traits visibly tied to material types.
+- Use **Class Bonuses** to make items behave differently for different classes.
+
+This system allows for powerful item diversity without duplicating files or bloating configuration.
 
 ---
 
