@@ -13,15 +13,17 @@ This is ideal for:
 
 ## 🎮 In-Game Editor
 
-Divinity provides a full-featured in-game GUI for editing item generator templates:
+Divinity provides a full-featured in-game GUI for editing item generator templates.
+
 ```
+/itemgen create <id>
 /itemgen edit <id>
 ```
-- Creates or opens the generator with the given ID.
+
+- Use `/itemgen create` to initialize a new generator with the given ID.
+- Use `/itemgen edit` to open the editor for an existing generator.
 - Saves changes instantly without needing to reload files.
 - Accessible only with the appropriate permission node.
-
-Refer to the main guide: [[Item Generator Editor|item-generator-editor]]
 
 ---
 
@@ -70,6 +72,9 @@ Each item generator has the following editable properties:
 ---
 
 ## 🧪 Related Commands
+
+- `/itemgen create <id>` — Creates a new generator file with the given ID.
+- `/itemgen edit <id>` — Opens the editor for an existing generator.
 - `/itemgen generate <id> [player]` — Generates an item and gives it to a player.
 - `/itemgen preview <id>` — Opens a preview of possible outcomes.
 - `/itemgen list` — Lists all item generator IDs.
@@ -77,4 +82,3 @@ Each item generator has the following editable properties:
 ---
 
 Return to: [[Home|home]]
-
