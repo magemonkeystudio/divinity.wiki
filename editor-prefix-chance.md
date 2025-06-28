@@ -4,29 +4,67 @@ The **Prefix Chance** option controls the probability that a prefix will be adde
 
 ## How to Use
 - Click the **Prefix Chance** icon in the editor.
-- Enter a number from `0` to `100` (percent chance).
+- Enter a value from `0` to `100` (percent chance).
 
 ## Behavior
-- A random roll is made at generation.
-- If the roll succeeds, a prefix is applied using the available affix name files.
-- If the roll fails, no prefix is applied.
+- A random roll is made during item generation.
+- If the roll succeeds, a prefix is applied.
+- If it fails, no prefix is used.
 
-## Notes
-- This only affects whether a prefix **is added** — not what that prefix is.
-- Prefix content must be edited manually.
+---
 
-### Editing Prefix Names
-Prefix names are stored in text files at:
+## Where Do Prefix Names Come From?
+
+Prefix names are defined in text files inside:
 
 ```
 /plugins/Divinity/modules/item_generator/resources/names/prefixes/
 ```
 
-These are divided into:
-- `/materials/` – e.g., `diamond_sword.txt`
-- `/tiers/` – e.g., `common.txt`
-- `/types/` – e.g., `axe.txt`
+They are organized into subfolders by category:
 
-Each file can contain multiple lines. One is selected at random when generating a prefix.
+- `/materials/` — Specific item material (e.g., `diamond_sword.txt`)
+- `/types/` — Item type (e.g., `sword.txt`, `axe.txt`)
+- `/tiers/` — Item tier (e.g., `common.txt`, `eternal.txt`)
+
+Each file should contain **one name per line**. The plugin randomly selects a name from each applicable file to assemble the prefix.
+
+---
+
+## Example (Diablo-style)
+
+Let's say you're generating a prefix for a **diamond sword** of **common** tier:
+
+#### `/tiers/common.txt`
+```
+Cracked
+Damaged
+Ancient
+```
+
+#### `/types/sword.txt`
+```
+Slashing
+Dueling
+Executioner’s
+```
+
+#### `/materials/diamond_sword.txt`
+```
+of the Fallen
+of Ruin
+of Quickness
+```
+
+Generated name might be:
+```
+Ancient Executioner’s Diamond Sword of the Fallen
+```
+
+---
+
+## Notes
+- You **cannot edit affix names from the editor** — changes must be made manually in the plugin folder.
+- This option only controls **if** a prefix appears, not which one.
 
 Return to: [[Item Generator Module|module-item_generator]]
