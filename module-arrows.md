@@ -53,8 +53,6 @@ Each page walks through the full YAML file and explains what each field does and
   - Class or level requirements
   - Skills (requires [[Fabled|https://github.com/magemonkeystudio/fabled/wiki]])
 
-- Arrows can also interact with other modules like [[Modules: Skills|module-skills]] and [[Modules: Damage|item_stats-damage]].
-
 ---
 
 Return to: [[Home|home]]
