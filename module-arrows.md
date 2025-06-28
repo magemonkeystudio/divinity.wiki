@@ -1,44 +1,60 @@
 # 🏹 Arrows Module
 
-The **Arrows** module allows you to create powerful custom arrows with unique properties like explosion, fire, poison, and teleport effects. Arrows can be customized through configuration files and integrated into loot tables or shops.
-
-> 🎯 **Note:** This module requires players to use specific custom arrows rather than normal vanilla arrows.
+The **Arrows Module** allows you to define custom projectile items like arrows or snowballs with dynamic behaviors, particle effects, skills, sounds, and conditional logic. These items are often used with bows or other launch mechanisms and can behave differently on flight or impact.
 
 ---
 
-## ⚙️ How It Works
+## 📁 Structure
 
-- **Custom Arrow Items** are defined and registered automatically by the module.
-- Each arrow type can have:
-  - Custom damage types (fire, ice, poison, etc.)
-  - Special on-hit effects (explosions, teleportation, buffs/debuffs)
-  - Lore, stats, and other item metadata.
-- Arrows must be assigned using **Divinity's item systems** such as drops, shops, or crafting — they are *not* naturally craftable like vanilla arrows.
+The Arrows module consists of:
 
----
+- `settings.yml` – Global settings for the arrow system (e.g., velocity, gravity, sound).
+- `items/` – Folder containing individual arrow definitions (`*.yml` files).
 
-## 🛠️ Configuration Files
-
-| File | Purpose | Location |
-|------|---------|----------|
-| [[arrows/arrows.yml|arrows.yml]] | Main configuration for all custom arrows, including stats, effects, and appearance. | `/divinity/arrows/arrows.yml` |
-| [[arrows/settings.yml|settings.yml]] | Module settings, such as enabling/disabling specific arrow types globally. | `/divinity/arrows/settings.yml` |
-
-> 📂 **Note:** Configuration files are located in the `/divinity/arrows/` folder.
+Each file in the `items/` directory defines a single custom arrow item.
 
 ---
 
-## 📜 Usage Tips
+## ⚙ How It Works
 
-- Arrows can be added to **loot tables**, **shop inventories**, or given via **commands**.
-- Some custom effects (like teleportation or explosions) might require specific permissions or bypass protections (WorldGuard, etc.).
-- Always make sure your server has **Divinity** and its dependency **Codex** installed and properly configured.
+- Each arrow is a standalone item with attributes like name, lore, material, effects, damage, and visual/audio cues.
+- Arrow behavior can be split between:
+  - **on-fly-actions**: While in motion.
+  - **on-hit-actions**: When it collides with a target or block.
+
+You can target:
+- Specific mobs or players.
+- Groups via radius.
+- The shooter or projectile itself.
 
 ---
 
-## 🔗 Related Pages
+## 🧪 Example Arrow Items
 
-- [[Items Overview|items-overview]]
-- [[Loot Configuration|loot]]
-- [[Damage Types|damage-types]]
+The following example arrow files are included by default and **explained in detail** on their own pages:
 
+- [[arrow_explosive.yml|Arrows: Explosive Arrow]]
+- [[arrow_flame.yml|Arrows: Flame Arrow]]
+- [[arrow_pierce.yml|Arrows: Pierce Arrow]]
+- [[snowball_explosive.yml|Arrows: Explosive Snowball]]
+- [[uncommon-magic-ammunition.yml|Arrows: Uncommon Magic Ammunition]]
+
+Each page walks through the full YAML file and explains what each field does and how the item behaves in-game.
+
+---
+
+## 🔁 Related Features
+
+- Arrows can trigger:
+  - Particles
+  - Sounds
+  - Custom damage
+  - Stat bonuses
+  - Class or level requirements
+  - Skills (requires [[Fabled|https://github.com/magemonkeystudio/fabled/wiki]])
+
+- Arrows can also interact with other modules like [[Modules: Skills|module-skills]] and [[Modules: Damage|item_stats-damage]].
+
+---
+
+Return to: [[Home|home]]
