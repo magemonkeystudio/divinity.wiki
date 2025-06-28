@@ -3,10 +3,10 @@
 The **Item Generator** module enables procedural item creation using flexible templates. Rather than defining individual items, you create rules, filters, and probabilities that allow the system to generate thousands of possible item variants dynamically.
 
 This is ideal for:
-- Loot tables
-- Dungeon rewards
-- Mob drops
-- Progression-based item scaling
+- Loot tables  
+- Dungeon rewards  
+- Mob drops  
+- Progression-based item scaling  
 - Randomized crafting systems
 
 ---
@@ -15,18 +15,10 @@ This is ideal for:
 
 Divinity provides a full-featured in-game GUI for editing item generator templates.
 
-Create a new generator:
-```
-/itemgenerator create <id>
-```
+- `/itemgenerator create <id>` — Creates a new generator with the given ID.
+- `/itemgenerator edit <id>` — Opens the in-game editor for an existing generator.
 
-Open the editor for an existing generator:
-```
-/itemgenerator edit <id>
-```
-
-- Saves changes instantly without needing to reload files.
-- Accessible only with the appropriate permission node.
+Changes are saved instantly and do not require manual reloading.
 
 ---
 
@@ -65,56 +57,31 @@ Each item generator has the following editable properties:
 
 ---
 
-## 💡 Tips
+## 🧪 Available Commands
 
-- Use **prefix/suffix templates** for randomized affix combinations.
-- **Whitelist or blacklist materials** for each template using the `Materials` editor section.
-- Use **stat scaling** to make a single generator relevant across many levels.
-- Structure your generator templates by tier, theme, or gear type for maximum flexibility.
+- `/itemgenerator help` — Show help page.
+- `/itemgenerator create <id>` — Create a new generator.
+- `/itemgenerator edit <id>` — Open the in-game editor.
+- `/itemgenerator get <id> [level] [amount]` — Get a generated item.
+- `/itemgenerator give <player> <id> [level] [amount]` — Give an item to a player.
+- `/itemgenerator drop <world> <x> <y> <z> <id> [level] [amount]` — Drop an item in the world.
+- `/itemgenerator list [page]` — List all generator IDs.
+- `/itemgenerator reload` — Reload the module.
 
 ---
 
-## 🧪 Available Commands
+## 🔐 Permissions
 
-```
-/itemgenerator help
-```
-Shows the help page with available subcommands.
-
-```
-/itemgenerator get <id> [level] [amount]
-```
-Get a generated item by ID.
-
-```
-/itemgenerator give <player> <id> [level] [amount]
-```
-Give a generated item to a player.
-
-```
-/itemgenerator drop <world> <x> <y> <z> <id> [level] [amount]
-```
-Drops the generated item at specific world coordinates.
-
-```
-/itemgenerator list [page]
-```
-Lists all item generator IDs.
-
-```
-/itemgenerator reload
-```
-Reloads the item generator module.
-
-```
-/itemgenerator create <id>
-```
-Creates a new item generator.
-
-```
-/itemgenerator edit <id>
-```
-Opens the in-game editor for an existing generator.
+| Permission Node                          | Description                               |
+|------------------------------------------|-------------------------------------------|
+| `divinity.itemgenerator.edit`            | Allows use of `/itemgenerator edit`       |
+| `divinity.itemgenerator.create`          | Allows use of `/itemgenerator create`     |
+| `divinity.itemgenerator.get`             | Allows use of `/itemgenerator get`        |
+| `divinity.itemgenerator.give`            | Allows use of `/itemgenerator give`       |
+| `divinity.itemgenerator.drop`            | Allows use of `/itemgenerator drop`       |
+| `divinity.itemgenerator.list`            | Allows use of `/itemgenerator list`       |
+| `divinity.itemgenerator.reload`          | Allows use of `/itemgenerator reload`     |
+| `divinity.itemgenerator.preview`         | Allows use of `/itemgenerator preview`    |
 
 ---
 
