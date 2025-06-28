@@ -17,12 +17,12 @@ Divinity provides a full-featured in-game GUI for editing item generator templat
 
 Create a new generator:
 ```
-/itemgen create <id>
+/itemgenerator create <id>
 ```
 
 Open the editor for an existing generator:
 ```
-/itemgen edit <id>
+/itemgenerator edit <id>
 ```
 
 - Saves changes instantly without needing to reload files.
@@ -74,22 +74,47 @@ Each item generator has the following editable properties:
 
 ---
 
-## 🧪 Related Commands
+## 🧪 Available Commands
 
-Generate an item and give it to a player:
 ```
-/itemgen generate <id> [player]
+/itemgenerator help
 ```
+Shows the help page with available subcommands.
 
-Preview possible item outcomes:
 ```
-/itemgen preview <id>
+/itemgenerator get <id> [level] [amount]
 ```
+Get a generated item by ID.
 
-List all generator IDs:
 ```
-/itemgen list
+/itemgenerator give <player> <id> [level] [amount]
 ```
+Give a generated item to a player.
+
+```
+/itemgenerator drop <world> <x> <y> <z> <id> [level] [amount]
+```
+Drops the generated item at specific world coordinates.
+
+```
+/itemgenerator list [page]
+```
+Lists all item generator IDs.
+
+```
+/itemgenerator reload
+```
+Reloads the item generator module.
+
+```
+/itemgenerator create <id>
+```
+Creates a new item generator.
+
+```
+/itemgenerator edit <id>
+```
+Opens the in-game editor for an existing generator.
 
 ---
 
