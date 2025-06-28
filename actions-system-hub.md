@@ -21,7 +21,7 @@ This system is used in features like:
 - [[Action Conditions|action-conditions]]  
   Logical checks (e.g., health, class, distance) used to control when an action executes.
 
-- [[Target Selectors|action-selectors]]  
+- [[Target Selectors|target-selectors]]  
   Define which players or entities are targeted by an action.
 
 - [[Action Target Parameters|action-target-parameters]]  
