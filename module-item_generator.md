@@ -1,6 +1,10 @@
 # 🛠️ Item Generator Editor (In-Game GUI)
 
-The Item Generator Editor allows you to create and edit custom items entirely in-game using a powerful, visual interface. This guide explains each editor option and shows you how to use it to its full potential.
+The Item Generator Editor allows you to create and edit custom items entirely in-game using a powerful, visual interface.
+
+While you *can* use it to create a single item with fixed properties, its real strength lies in defining **item templates** with rules, filters, and weighted possibilities. These templates can be used to generate hundreds of unique item variations on the fly—perfect for loot tables, dungeon rewards, mob drops, and scalable progression systems.
+
+With support for stat ranges, prefix/suffix systems, material whitelists, socket groups, and conditional generation, the Item Generator makes procedural item design both easy and deeply configurable.
 
 ---
 
