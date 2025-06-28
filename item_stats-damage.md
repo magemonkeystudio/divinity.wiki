@@ -1,134 +1,77 @@
-# 🗡️ item_stats/damage.yml
+# 🗡️ Editor: Damage Types
 
-This file defines all **damage types** recognized by Divinity. These types determine how damage is handled during combat, how it displays in item lore, and how it interacts with defense types and modifiers.
-
-Damage types are assigned via the `DAMAGE` stat on items or abilities and can include lore formatting, conditional scaling, and Bukkit cause bindings.
+The **Damage Types** editor option lets you define what types of damage can roll on an item. These types are **fully customizable**, created manually in the plugin’s configuration files, and used to generate combat stats like `Slashing`, `Piercing`, `Bludgeoning`, etc.
 
 ---
 
-## 🧾 Default Damage Types
+## 📁 Where Damage Types Are Defined
 
-```yaml
-physical:
-  priority: 100
-  name: Physical Defense
-  format: '&6â–¸ %name%: &f%value% %condition%'
-  block-damage-types:
-    - physical
-  protection-factor: 0.8
+Damage types are configured in your server’s plugins directory, typically at:
 
-magical:
-  priority: 10
-  name: Magical Defense
-  format: '&dâ–¸ %name%: &f%value% %condition%'
-  block-damage-types:
-    - magical
-  protection-factor: 0.8
-
-fire:
-  priority: 10
-  name: Fire Defense
-  format: '&câ–¸ %name%: &f%value% %condition%'
-  block-damage-types:
-    - fire
-  protection-factor: 0.8
-
-poison:
-  priority: 10
-  name: Poison Defense
-  format: '&aâ–¸ %name%: &f%value% %condition%'
-  block-damage-types:
-    - poison
-  protection-factor: 0.8
-
-water:
-  priority: 10
-  name: Water Defense
-  format: '&9â–¸ %name%: &f%value% %condition%'
-  block-damage-types:
-    - water
-  protection-factor: 0.8
-
-wind:
-  priority: 10
-  name: Wind Defense
-  format: '&7â–¸ %name%: &f%value% %condition%'
-  block-damage-types:
-    - wind
-  protection-factor: 0.8
+```
+plugins/Divinity/item_stats/damage.yml
 ```
 
----
+Each type must be created manually. This editor setting only controls which of those types the item is allowed to roll.
 
-## ⚙️ Special Damage Types Explained
-
-### 🔸 `_vanilla_generic`
-
-This type is used to **catch and categorize specific vanilla Minecraft damage sources** that are not caused by items, such as:
-
-- DROWNING  
-- STARVATION  
-- SUFFOCATION  
-- SUICIDE  
-- THORNS  
-- VOID  
-
-Divinity automatically assigns `_vanilla_generic` only when these exact `DamageCause` values are triggered, as defined in its `attached-damage-causes`.
-
-> This damage type acts as a **bridge between a limited set of Bukkit `DamageCause`s and Divinity’s custom system**. It ensures non-item-based damage like environmental effects or self-harm can still be tracked, displayed, and modified through Divinity.
+➡️ For more on how to define custom damage types, see: [[item_stats-damage]]
 
 ---
 
-### 🔹 `physical`
+## ⚙️ What the Editor Does
 
-The `physical` damage type is Divinity’s **default fallback** when no other custom damage type is explicitly assigned. It is used by:
+In the **Item Generator Editor**, the **Damage Types** setting allows you to:
 
-- Melee attacks  
-- Basic item hits  
-- Projectiles without a custom damage type  
-
-> Despite its name, `physical` is **not tied to vanilla Minecraft** in any way. It is a **custom internal type** used to replace or override Bukkit’s native damage logic when Divinity handles damage scaling or combat events.
-
-It has:
-- No `attached-damage-causes` (meaning it doesn’t auto-map to any Bukkit `DamageCause`)
-- The highest `priority` by default, so it's always chosen unless another type is specified
-
-You can safely replace `physical` with your own custom types if you prefer, but it will remain the fallback unless explicitly overridden.
+- Choose which damage types are eligible to roll.
+- Assign a drop **chance** (weight) for each.
+- Set a **minimum and maximum** number of types that can be applied.
+- Use placeholders to format their appearance in the item’s lore.
 
 ---
 
-## 📌 Key Settings
-
-| Setting                   | Description |
-|---------------------------|-------------|
-| `priority`                | Controls which damage type takes effect when multiple types are applicable. The one with the highest priority is chosen and all others are ignored. |
-| `attached-damage-causes` | Maps Bukkit `DamageCause`s (e.g., FIRE, LAVA) to this damage type. |
-| `on-hit-actions`          | Triggers actions when this damage type is dealt. |
-| `biome-damage-modifier`   | Multiplier for this damage based on biome. |
-| `entity-type-modifier`    | Multiplier for this damage based on target entity. |
-| `mythic-mob-faction-modifier` | Multiplier based on MythicMob faction of the target. |
-
----
-
-## ➕ Example Custom Damage Type
-> `physical` is the **default fallback** used whenever damage is applied that does **not come from a defined Divinity damage type**. If no custom type is specified by the item, skill, or effect, Divinity will treat it as `physical` damage.  
+## 📄 Example (Item Generator File)
 
 ```yaml
-shadow:
-  priority: 200
-  name: Shadow Damage
-  format: '&8☠ %name%: &f%value%'
-  attached-damage-causes: []
-  on-hit-actions: {}
-  biome-damage-modifier: {}
-  entity-type-modifier: {}
-  mythic-mob-faction-modifier: {}
+damage-types:
+  minimum: 1
+  maximum: 1
+  lore-format:
+    - '%DAMAGE_PHYSICAL%'
+    - '%DAMAGE__VANILLA_GENERIC%'
+    - '%DAMAGE_SLASHING%'
+    - '%DAMAGE_PIERCING%'
+    - '%DAMAGE_BLUDGEONING%'
 ```
+
+This allows **exactly one** damage type to roll from the list above, with its values formatted using the specified placeholders.
 
 ---
 
-## 💬 Notes
+## 🔧 Placeholders
 
-- `%name%`, `%value%`, and `%condition%` are replaced dynamically when rendering lore.
-- Damage types must match the `block-damage-types` defined in `defense.yml` to be reduced.
-- Custom types can fully replace the use of `physical`, as long as you assign them explicitly.
+Placeholders are auto-generated for every valid damage type. Use the format:
+
+```
+%DAMAGE_{TYPE}%
+```
+
+Examples:
+- `%DAMAGE_SLASHING%`
+- `%DAMAGE_FIRE%`
+- `%DAMAGE_MAGIC%`
+
+These are used in your `lore-format` section to insert the correct display line.
+
+---
+
+## 🧪 Use Case
+
+Letting weapons roll from multiple damage types adds variety and allows you to:
+
+- Introduce elemental or magical variants of physical weapons.
+- Build stat-specific class gear (e.g., holy swords, fire daggers).
+- Add depth to loot generation across zones and difficulties.
+
+---
+
+Return to: [[Item Generator Module|module-item_generator]]
