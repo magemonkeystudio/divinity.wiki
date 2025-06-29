@@ -32,3 +32,33 @@ All gem functionality is driven by several configuration files. Each file has it
 2. Configure merchants and socket behavior as needed
 3. Socket gems into gear using in-game mechanics or commands
 
+---
+
+## 💬 Commands
+
+| Command | Description |
+|--------|-------------|
+| `/gems` | Opens the main socketing GUI |
+| `/gems help` | Displays help information for gem commands |
+| `/gems get <id> [level] [amount]` | Get a gem item with the specified ID |
+| `/gems give <player> <id> [level] [amount]` | Give a gem item to a player |
+| `/gems drop <world> <x> <y> <z> <id> [level] [amount]` | Drop a gem item at world coordinates |
+| `/gems list [page]` | List all available gem item IDs |
+| `/gems reload` | Reload the gems module and its configurations |
+| `/gems merchant [player] [force:true/false]` | Open the merchant GUI for a player |
+
+---
+
+## 🔐 Permissions
+
+| Permission Node | Grants Access To |
+|----------------|------------------|
+| `divinity.gems` | `/gems` base command |
+| `divinity.gems.help` | `/gems help` |
+| `divinity.gems.get` | `/gems get` |
+| `divinity.gems.give` | `/gems give` |
+| `divinity.gems.drop` | `/gems drop` |
+| `divinity.gems.list` | `/gems list` |
+| `divinity.gems.reload` | `/gems reload` |
+| `divinity.gems.merchant` | `/gems merchant` |
+
