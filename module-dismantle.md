@@ -8,9 +8,15 @@ The **Dismantle** module allows players to break down gear into materials using 
 
 Players use a **Dismantle Tool** to destroy another item and receive materials or rewards.
 
-The system has two required components:
-1. A **dismantle tool item** (configured like any other item in Divinity).
-2. A matching **source file** that defines the output for items dismantled with that tool.
+The system requires two components:
+
+1. A **dismantle tool item**  
+   ➤ Defined in: `plugins/Divinity/modules/dismantle/items`
+
+2. A matching **dismantle source file**  
+   ➤ Defined in: `plugins/Divinity/modules/dismantle/source`
+
+These must be configured together — a dismantle item will not work without a valid source file.
 
 ---
 
@@ -43,17 +49,21 @@ target-requirements:
     - '*'
 ```
 
-This tool can be used to dismantle **armor-type items** from **any module**, depending on level.
+Save this in `plugins/Divinity/modules/dismantle/items/`.
 
 ---
 
 ## 📁 Source Files (Reward Definitions)
 
-Each dismantle tool must be paired with a **source file**. This defines:
-- Which items (by module or ID/level) it can dismantle
-- What rewards it can give
+Each dismantle tool must be paired with a **source file**, which defines:
+
+- Which items (by module, ID, or level) it can dismantle
+- What rewards can be generated
 - The cost, if any (e.g., XP or currency)
-- GUI preview items
+- The GUI preview items
+
+Save source files in:  
+`plugins/Divinity/modules/dismantle/source/`
 
 ### Example
 
@@ -102,20 +112,21 @@ You can define two types of rewards:
 - `item:` → Gives a vanilla Minecraft item using `material`, `amount`, `name`, and `lore`
 - `commands:` → Executes commands to give custom items or trigger effects
 
-You can use both in a single reward if needed.
+You can combine both in a single reward entry if needed.
 
 ---
 
 ## ⚠️ GUI Preview Behavior
 
-The dismantle GUI shows **all possible rewards**, based on the defined chances.
+The dismantle GUI shows all potential rewards, but they are not guaranteed.
 
-However, players **do not receive all of them** — only the ones that pass their chance roll.
+Each reward entry has a `chance:` — only entries that succeed their roll are granted.
 
-This means:
-- The preview shows the **maximum possible reward pool**
-- It’s **not guaranteed** the player will receive all of them
-- To reduce confusion, use names like `&aEmerald &7(10%)` to indicate chances
+> The GUI preview shows the **maximum possible reward pool**, not the actual result.
+
+To help players understand this:
+- Add `%` indicators to preview names (e.g., `&7(15%)`)
+- Use lore or tutorial items to explain dismantling behavior
 
 ---
 
@@ -130,10 +141,10 @@ divinity.dismantle.bypass   # Bypasses restrictions or requirements
 
 ## 🧪 Tips
 
-- You **must** create matching source files for each type of dismantle item
-- Use `target-requirements` to control what items can be broken down
-- Combine this with **Loot**, **Crafting**, and **Essences** for full progression loops
-- Use preview names to clearly indicate reward chances
+- You **must** define matching source files or dismantle tools will do nothing.
+- Use `target-requirements` to restrict dismantling by item type, module, or level.
+- Combine with **Loot**, **Crafting**, and **Essences** for full RPG item loops.
+- Use preview names to show reward chances and reduce confusion.
 
 ---
 
