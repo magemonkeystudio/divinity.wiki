@@ -63,4 +63,6 @@ target-requirements:
 - **applicable-tomes** – A list of tomes that are allowed to identify this item.
 - **target-requirements** – Optional restrictions on who can identify the item.
 
-```
+---
+
+⬅️ [[identify]] — Back to Identify Module Hub
