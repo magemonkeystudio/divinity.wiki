@@ -1,38 +1,34 @@
 # 🛠️ Dismantle Module
 
-The **Dismantle** module allows players to break down gear into materials using configurable tools. This supports recycling equipment and adding resource sinks in your RPG economy.
+The **Dismantle** module allows players to break down gear into materials using configurable tools and reward definitions. This system supports gear recycling, crafting loops, and economy balancing.
 
 ---
 
 ## 📦 How It Works
 
-Players use a **Dismantle Tool** item to destroy another item and receive rewards. The tool defines:
+Players use a **Dismantle Tool** to destroy another item and receive materials or rewards.
 
-- **What items can be dismantled** (target requirements)
-- **How many uses it has**
-- **What tiers/levels it supports**
-
-The dismantled item must define what it gives via `dismantle-rewards`.
+The system has two required components:
+1. A **dismantle tool item** (configured like any other item in Divinity).
+2. A matching **source file** that defines the output for items dismantled with that tool.
 
 ---
 
-## 🔧 Tool Item Format
+## 🧰 Dismantle Tool Format
 
-A dismantle item must include:
+A dismantle tool is a regular item that includes `target-requirements` to restrict what it can dismantle.
 
 ```yaml
 material: SHEARS
 name: Armor Dismantle Tool
-lore: []
 tier: common
-
 item-flags:
   - '*'
 
 uses-by-level:
-  '1': 1   # 1 use at level 1
-  '2': 2   # 2 uses at level 2
-  '3': 3   # 3 uses at level 3
+  '1': 1
+  '2': 2
+  '3': 3
 
 level:
   min: 1
@@ -40,41 +36,86 @@ level:
 
 target-requirements:
   type:
-    - ARMOR           # Only dismantle armor items
+    - ARMOR
   level:
-    '1': 1            # Minimum target item level
+    '1': 1
   module:
-    - '*'             # Accept items from any module
+    - '*'
+```
+
+This tool can be used to dismantle **armor-type items** from **any module**, depending on level.
+
+---
+
+## 📁 Source Files (Reward Definitions)
+
+Each dismantle tool must be paired with a **source file**. This defines:
+- Which items (by module or ID/level) it can dismantle
+- What rewards it can give
+- The cost, if any (e.g., XP or currency)
+- GUI preview items
+
+### Example
+
+```yaml
+input-module: gems
+
+output-by-item-id-level:
+  default:
+    '1':
+      cost: 15
+      output:
+        emeralds:
+          chance: 10.0
+          item:
+            material: EMERALD
+            amount: 17
+            name: '&aEmerald'
+          preview:
+            material: EMERALD
+            amount: 17
+            name: '&aEmerald &7(10%)'
+
+        sulphur:
+          chance: 100.0
+          item:
+            material: GUNPOWDER
+          preview:
+            material: GUNPOWDER
+            name: '&8Sulphur &7(100%)'
+
+        nugget:
+          chance: 15.0
+          commands:
+            - '[CONSOLE] eco give %player% 10'
+          preview:
+            material: GOLD_NUGGET
+            name: '&e10$ &7(15%)'
 ```
 
 ---
 
-## 🎁 Defining Dismantle Rewards
+## 🎁 Reward Types
 
-In the item being dismantled, define:
+You can define two types of rewards:
 
-```yaml
-dismantle-rewards:
-  - "IRON_INGOT:3"
-  - "MAGIC_ESSENCE:1"
-```
+- `item:` → Gives a vanilla Minecraft item using `material`, `amount`, `name`, and `lore`
+- `commands:` → Executes commands to give custom items or trigger effects
 
-These rewards are given when the item is dismantled.
-
-If this section is missing, the item cannot be dismantled.
+You can use both in a single reward if needed.
 
 ---
 
-## ⚙️ GUI Integration
+## ⚠️ GUI Preview Behavior
 
-You can configure GUI menus to trigger dismantling actions (if supported). Example:
+The dismantle GUI shows **all possible rewards**, based on the defined chances.
 
-```yaml
-action-executors:
-  - '[DISMANTLE] ~target: self;'
-```
+However, players **do not receive all of them** — only the ones that pass their chance roll.
 
-Or use `/divinity dismantle` to open a menu if your server defines one.
+This means:
+- The preview shows the **maximum possible reward pool**
+- It’s **not guaranteed** the player will receive all of them
+- To reduce confusion, use names like `&aEmerald &7(10%)` to indicate chances
 
 ---
 
@@ -89,6 +130,14 @@ divinity.dismantle.bypass   # Bypasses restrictions or requirements
 
 ## 🧪 Tips
 
-- Combine with **Essences**, **Loot**, and **Crafting** for full item lifecycle.
-- Use rarity or level restrictions to control reward economy.
-- Add particle or sound effects using the [Actions System](actions-system-hub) for feedback.
+- You **must** create matching source files for each type of dismantle item
+- Use `target-requirements` to control what items can be broken down
+- Combine this with **Loot**, **Crafting**, and **Essences** for full progression loops
+- Use preview names to clearly indicate reward chances
+
+---
+
+## 📚 Related Pages
+
+- [[Modules Hub|modules]]
+- [[Actions System Hub|actions-system-hub]]
