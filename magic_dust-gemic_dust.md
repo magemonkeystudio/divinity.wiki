@@ -1,22 +1,22 @@
-# ✨ Essence Magic Dust
+# 💎 Gemic Magic Dust
 
-This is an example configuration for a Magic Dust item designed to boost success rates when socketing **essences**.
+This is an example configuration for a Magic Dust item designed to boost success rates when socketing **gems**.
 
 ---
 
 ## 📁 File Location
 
 ```
-plugins/Divinity/modules/magic_dust/items/essence_dust.yml
+plugins/Divinity/modules/magic_dust/items/gemic_dust.yml
 ```
 
 ---
 
-## 🧪 Example: `essence_dust.yml`
+## 🧪 Example: `gemic_dust.yml`
 
 ```yaml
 material: GLOWSTONE_DUST
-name: 'Essence Magic Dust'
+name: 'Gemic Magic Dust'
 lore: []
 tier: common
 enchanted: true
@@ -40,7 +40,7 @@ target-requirements:
   type:
     - '*'
   module:
-    - essences
+    - gems
   level:
     '1': '1:3'
     '3': '3'
@@ -54,14 +54,14 @@ target-requirements:
 - **`name`**: Display name shown in-game.
 - **`tier`**: Used for categorization and styling.
 - **`enchanted`**: Whether the item has an enchantment glint.
-- **`uses-by-level`**: Controls how many uses are consumed per item level.
+- **`uses-by-level`**: Number of uses consumed at a given level.
 - **`rate-increasing`**:
-  - `max-value`: Maximum bonus the dust can contribute to success rate.
-  - `values-by-level`: Success bonus per level of the dust.
+  - `max-value`: The highest possible success bonus this dust can give.
+  - `values-by-level`: Maps item level to success bonus amount.
 - **`target-requirements`**:
-  - `module`: Restricts dust usage to specific socketing types (e.g. `essences`).
-  - `type`: Item categories this dust can affect.
-  - `level`: Controls eligible item levels per dust level.
+  - `module`: Restricts usage to `gems` socketing.
+  - `type`: Target item categories.
+  - `level`: Level ranges or thresholds per dust level.
 
 ---
 
