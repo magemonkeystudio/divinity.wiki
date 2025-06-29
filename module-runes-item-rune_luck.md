@@ -1,6 +1,6 @@
 # 🍀 rune_luck.yml
 
-The `rune_luck.yml` file defines the **Rune of Luck**, a socketable rune that grants the **Luck** potion effect when applied to a compatible weapon.
+The Runes module allows players to socket magical runes into their gear, granting potion effect-based buffs when equipped. This page serves as a hub for related configuration pages.
 
 ---
 
