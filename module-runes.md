@@ -1,6 +1,6 @@
 # 🪄 Runes Module
 
-The **Runes** module allows players to socket magical runes into gear, granting temporary or persistent buffs. This page serves as a hub for related configuration pages.
+The **Runes** module allows players to socket magical runes into their gear, granting enchantment-based effects like potion buffs when equipped. Runes can be inserted into items with available sockets and offer powerful enhancements tailored to specific item types and levels.
 
 ---
 
