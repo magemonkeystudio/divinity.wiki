@@ -97,5 +97,5 @@ Each one represents a file placed under `modules/fortify/items/`.
 
 - [[module-extractor]]
 - [[module-essences]]
-- [[module-sockets]]
+- [[editor-sockets]]
 - [[actions-system-hub]]
