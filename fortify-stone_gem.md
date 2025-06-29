@@ -111,5 +111,5 @@ This means the stone only applies to:
 ## 📚 Related
 
 - [[module-fortify]]
-- [[module-sockets]]
+- [[editor-sockets]]
 - [[module-gems]]
