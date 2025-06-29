@@ -4,8 +4,7 @@ The **Runes** module allows players to socket magical runes into gear, granting 
 
 ---
 
-Plugin path:  
-`plugins/Divinity/modules/runes/`
+Plugin path: `plugins/Divinity/modules/runes/`
 
 ### 📦 Items
 - [rune_absorp.yml](module-runes-item-rune_absorp)
