@@ -6,6 +6,9 @@ The **Runes** module allows players to socket magical runes into gear, granting 
 
 ## 📁 File Locations
 
+Plugin path:  
+`plugins/Divinity/modules/runes/`
+
 - [`rune_absorp.yml`](module-runes-item-rune_absorp)
 - [`rune_jump.yml`](module-runes-item-rune_jump)
 - [`rune_luck.yml`](module-runes-item-rune_luck)
@@ -14,9 +17,6 @@ The **Runes** module allows players to socket magical runes into gear, granting 
 - [`rune_strength.yml`](module-runes-item-rune_strength)
 - [`merchant.yml`](module-runes-merchant) — Merchant GUI configuration for socketing runes
 - [`settings.yml`](module-runes-settings) — Settings and display format
-
-Plugin path:  
-`plugins/Divinity/modules/runes/`
 
 ---
 
