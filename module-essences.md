@@ -4,29 +4,33 @@ The **Essences** module defines magical essences — powerful items used for enc
 
 ---
 
-## 📁 File Location
+## 📁 File Structure
 
-Essences are defined in:
+Essences are stored in:
 
 ```
 plugins/Divinity/modules/essences/
 ```
 
-Each file corresponds to a single essence (e.g. `fire.yml`, `trail.yml`, `primal.yml`).
+This folder contains:
+
+- `items/` – Individual essence definitions  
+- `merchant.yml` – See [[essence-merchant]] for essence trading configuration  
+- `settings.yml` – See [[essence-settings]] for global essence settings  
+
+Each file plays a role in how essences are created, sold, and used.
 
 ---
 
-## 🧪 Basic Essence Format
+## 📦 Defining Essences
 
-```yaml
-material: BLAZE_POWDER
-name: '&cFire Essence'
-tier: rare
-lore:
-  - '&7Used to enhance fire gear.'
-glow: true
-custom-model: 12
+Essence items are defined inside:
+
 ```
+plugins/Divinity/modules/essences/items/
+```
+
+Each file in this folder represents one essence.
 
 ---
 
@@ -45,11 +49,9 @@ These pages contain fully configured visual effect essences you can use as refer
 - [[essence-void]] – Swirls end-portal-like particles
 - [[essence-ascension]] – Emits soul particles rising upward
 
-You can modify their color, speed, or offsets to match your desired visual theme.
-
 ---
 
-## 🔧 Advanced Format Example
+## 🔧 Advanced Essence Example
 
 ```yaml
 material: GLOWSTONE_DUST
@@ -93,28 +95,15 @@ target-requirements:
 
 ---
 
-## 🎯 Target Requirements
-
-Essences can limit what gear they attach to:
-
-```yaml
-target-requirements:
-  type:
-    - ARMOR
-  module:
-    - '*'
-  socket: default
-```
-
----
-
 ## ⚙️ Usage
 
-Essences are commonly used in:
-- **Socket systems**
-- **Mob drops** (see [[module-drops]])
-- **Dismantle results**
-- **Visual upgrades**
+Essences can be used in:
+- Visual trails and particle effects
+- Equipment enhancement systems
+- Dismantle rewards
+- Mob drops (see [[module-drops]])
+
+Other modules control how essences are consumed, unlocked, or socketed.
 
 ---
 
@@ -123,3 +112,5 @@ Essences are commonly used in:
 - [[modules]]
 - [[module-drops]]
 - [[actions-system-hub]]
+- [[essence-merchant]]
+- [[essence-settings]]
