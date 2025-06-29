@@ -1,95 +1,94 @@
-# ♻️ Dismantle Module
+# 🛠️ Dismantle Module
 
-The **Dismantle** module allows players to break down items into materials or components using a GUI. This is useful for item recycling, crafting systems, and gear progression mechanics.
-
----
-
-## 🧭 How It Works
-
-Players can access the Dismantle interface via command or plugin GUI buttons. When an item is placed into the dismantle slot and confirmed, the item is removed and rewards are granted based on the item type and level.
-
-Dismantling can:
-- Return crafting materials.
-- Drop upgrade materials or essences.
-- Scale rewards based on item level or rarity.
+The **Dismantle** module allows players to break down gear into materials using configurable tools. This supports recycling equipment and adding resource sinks in your RPG economy.
 
 ---
 
-## 🗂️ Files & Folders
+## 📦 How It Works
 
-Located at:
-```
-/plugins/Divinity/modules/dismantle/
-```
+Players use a **Dismantle Tool** item to destroy another item and receive rewards. The tool defines:
 
-| Name         | Description |
-|--------------|-------------|
-| `settings.yml` | Main configuration file for the dismantle module behavior. Controls GUI layout, rewards, animations, and costs. |
-| `items/`       | Contains custom reward definitions for dismantling specific items or item types. |
-| `source/`      | Used internally for source-to-result conversion logic (e.g. default dismantle behavior for item types). |
+- **What items can be dismantled** (target requirements)
+- **How many uses it has**
+- **What tiers/levels it supports**
+
+The dismantled item must define what it gives via `dismantle-rewards`.
 
 ---
 
-## ⚙️ settings.yml
+## 🔧 Tool Item Format
 
-This file controls how dismantling behaves globally.
+A dismantle item must include:
 
 ```yaml
-cost: 100
-require-confirmation: true
-title: '&8Dismantle Items'
-slots:
-  input: 22
-  output: [11, 15]
-rewards:
-  default:
-    - 'material:IRON_INGOT amount:1-3 chance:100'
-    - 'material:GOLD_INGOT amount:1 chance:25'
-```
+material: SHEARS
+name: Armor Dismantle Tool
+lore: []
+tier: common
 
-| Field                 | Description |
-|-----------------------|-------------|
-| `cost`                | Economy cost to dismantle an item. |
-| `require-confirmation`| If true, players must confirm before dismantling. |
-| `title`               | GUI title. Supports color codes. |
-| `slots.input`         | Slot index in GUI where item is placed. |
-| `slots.output`        | Slots that display the dismantle rewards. |
-| `rewards.default`     | Default rewards if no specific match is found. Format supports material, amount range, and chance. |
+item-flags:
+  - '*'
+
+uses-by-level:
+  '1': 1   # 1 use at level 1
+  '2': 2   # 2 uses at level 2
+  '3': 3   # 3 uses at level 3
+
+level:
+  min: 1
+  max: 3
+
+target-requirements:
+  type:
+    - ARMOR           # Only dismantle armor items
+  level:
+    '1': 1            # Minimum target item level
+  module:
+    - '*'             # Accept items from any module
+```
 
 ---
 
-## 🧰 Custom Dismantle Files (`items/`)
+## 🎁 Defining Dismantle Rewards
 
-You can define item-specific or group-based dismantle behavior by creating `.yml` files in the `items/` folder.
+In the item being dismantled, define:
 
-Examples:
-- `sword.yml` – Defines dismantle output for all swords.
-- `epic-tier.yml` – Applies to items of specific tiers.
+```yaml
+dismantle-rewards:
+  - "IRON_INGOT:3"
+  - "MAGIC_ESSENCE:1"
+```
+
+These rewards are given when the item is dismantled.
+
+If this section is missing, the item cannot be dismantled.
 
 ---
 
-## 🛠️ Source Files (`source/`)
+## ⚙️ GUI Integration
 
-The `source/` folder is used internally to process base dismantle rules per material, tier, or item category. This is optional for most users and typically auto-generated or edited by advanced setups.
+You can configure GUI menus to trigger dismantling actions (if supported). Example:
 
----
-
-## 🧪 Commands
-
+```yaml
+action-executors:
+  - '[DISMANTLE] ~target: self;'
 ```
-/itemgenerator dismantle
-/itemgenerator dismantle <true|false>
-```
+
+Or use `/divinity dismantle` to open a menu if your server defines one.
 
 ---
 
 ## 🔐 Permissions
 
-| Node                                | Description                                  |
-|-------------------------------------|----------------------------------------------|
-| `divinity.itemgenerator.dismantle` | Allows access to the Dismantle system.       |
-| `divinity.itemgenerator.admin`     | Grants all module editing capabilities.      |
+```yaml
+divinity.dismantle.use      # Allows using dismantle tools
+divinity.dismantle.bypass   # Bypasses restrictions or requirements
+```
 
 ---
 
-Return to: [[Modules|Home]] • [[Item Generator|module-item_generator]] • [[Actions Hub|actions-hub]]
+## 🧪 Tips
+
+- Combine with **Essences**, **Loot**, and **Crafting** for full item lifecycle.
+- Use rarity or level restrictions to control reward economy.
+- Add particle or sound effects using the [Actions System](actions-system-hub) for feedback.
