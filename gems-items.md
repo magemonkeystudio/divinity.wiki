@@ -53,7 +53,7 @@ bonuses-by-level:
       DODGE_RATE: 3.0
 
 skills:
-  agility_dash:
+  my_custom_skill: # Skill name used in the Fabled editor
     level: 1
     lore-format:
       - '&bAgility Dash: &7[&f%level%&7]'
@@ -74,17 +74,19 @@ target-requirements:
 
 ## 🧠 Skill Integration
 
-If using the [Fabled](https://www.spigotmc.org/resources/fabled.93476/) plugin, you can bind custom abilities to gems using the `skills:` section:
+If you're using the [Fabled](https://www.spigotmc.org/resources/fabled.93476/) plugin, you can grant custom skills to gems using the `skills:` section.
 
 ```yaml
 skills:
-  my_custom_skill:
+  my_custom_skill: # Skill name used in the Fabled editor
     level: 2
     lore-format:
       - '&9Special Skill: &7[&f%level%&7]'
 ```
 
-This allows gems to grant special effects or abilities when socketed.
+- The key (`my_custom_skill`) must match the registered Fabled skill name.
+- The `level` defines which version or strength of the skill to activate.
+- The `lore-format` controls how the skill is displayed in the gem’s tooltip.
 
 ---
 
