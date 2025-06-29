@@ -7,6 +7,12 @@ The **Runes** module allows players to socket magical runes into gear, granting 
 ## 📁 File Locations
 
 - [`items/`](module-runes-items) — Example rune items
+  - [`rune_absorp.yml`](module-runes-item-rune_absorp)
+  - [`rune_jump.yml`](module-runes-item-rune_jump)
+  - [`rune_luck.yml`](module-runes-item-rune_luck)
+  - [`rune_resist.yml`](module-runes-item-rune_resist)
+  - [`rune_speed.yml`](module-runes-item-rune_speed)
+  - [`rune_strength.yml`](module-runes-item-rune_strength)
 - [`merchant.yml`](module-runes-merchant) — Merchant GUI configuration for socketing runes
 - [`settings.yml`](module-runes-settings) — Settings and display format
 
@@ -43,8 +49,14 @@ Plugin path:
 
 ## 📚 Subpages
 
-- [🧾 Rune Items](module-runes-items) — Examples like `rune_strength.yml`, `rune_speed.yml`, and more
-- [🛒 merchant.yml](module-runes-merchant) — GUI config for rune socketing
-- [⚙️ settings.yml](module-runes-settings) — Module formatting, display, and item behavior
+### 📦 Items
+- [rune_absorp.yml](module-runes-item-rune_absorp)
+- [rune_jump.yml](module-runes-item-rune_jump)
+- [rune_luck.yml](module-runes-item-rune_luck)
+- [rune_resist.yml](module-runes-item-rune_resist)
+- [rune_speed.yml](module-runes-item-rune_speed)
+- [rune_strength.yml](module-runes-item-rune_strength)
 
-Each subpage will explain the respective file in detail.
+### ⚙ Configuration
+- [merchant.yml](module-runes-merchant)
+- [settings.yml](module-runes-settings)
