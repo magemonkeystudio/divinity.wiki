@@ -111,4 +111,4 @@ This fortify stone applies to:
 
 - [[module-fortify]]
 - [[module-runes]]
-- [[module-sockets]]
+- [[editor-sockets]]
