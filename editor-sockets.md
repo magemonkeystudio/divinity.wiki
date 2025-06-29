@@ -8,9 +8,9 @@ The **Sockets** editor option allows items to roll with socket slots for **GEMs*
 
 Socket types and their contents are defined in the following module pages:
 
-- 🔹 [[Gems Module|modules-gems]]
-- 🔸 [[Runes Module|modules-runes]]
-- 🟢 [[Essences Module|modules-essences]]
+- 🔹 [[Gems Module|module-gems]]
+- 🔸 [[Runes Module|module-runes]]
+- 🟢 [[Essences Module|module-essences]]
 
 The socket slot behavior is configured in:
 
