@@ -90,4 +90,13 @@ When a player drops an item:
 
 This helps highlight rare drops or quest items on the ground.
 
+---
+
+## 💬 Commands & Permissions
+
+| Command              | Description            | Permission                   |
+|----------------------|------------------------|-------------------------------|
+| `/itemhints help`    | Show help page         | `divinity.itemhints.help`     |
+| `/itemhints reload`  | Reload the module      | `divinity.itemhints.reload`   |
+
 ```
