@@ -1,22 +1,22 @@
 # 💎 Gems
 
-Gems are socketable items that grant passive stats, abilities, or special effects when inserted into gear. This page explains how to define custom gems and configure them for your server.
+Gems are special items that can be socketed into equipment to grant powerful bonuses or unique abilities. This page explains how to create and configure gems using the Gems module in Divinity.
 
 ---
 
 ## 📁 File Location
 
-Gem definitions are stored in:
+Gem items are defined in:
 
 ```
 plugins/Divinity/modules/gems/items/
 ```
 
-Each `.yml` file defines a single gem.
+Each `.yml` file represents one gem.
 
 ---
 
-## 🧾 Gem Structure Overview
+## 🧾 Basic Gem Example
 
 ```yaml
 material: EMERALD
@@ -38,60 +38,60 @@ success-rate-by-level:
   '1': 100
 ```
 
-### 🔍 Key Fields
+---
 
-| Field | Description |
-|-------|-------------|
-| `material` | Minecraft item type |
-| `name` | Display name |
-| `lore` | Tooltip description |
-| `socket-display` | Text shown in the socket list |
-| `tier` | Item tier |
-| `level` | Min and max gem levels |
-| `uses-by-level` | Uses per gem level |
-| `success-rate-by-level` | Success chance for socketing |
+## 🔍 Explanation of Key Fields
+
+| Field                   | Description                                                                 |
+|------------------------|-----------------------------------------------------------------------------|
+| `material`             | Minecraft material for the gem item                                        |
+| `name`                 | Display name of the gem                                                    |
+| `lore`                 | Tooltip shown when hovering over the item                                  |
+| `socket-display`       | What the item shows when socketed into gear                                |
+| `enchanted`            | Whether the gem item glows                                                 |
+| `tier`                 | Tier label for sorting/formatting                                          |
+| `level`                | Minimum and maximum gem level                                              |
+| `uses-by-level`        | How many times a gem can be used based on level                            |
+| `success-rate-by-level`| Chance of successful socketing by level                                    |
 
 ---
 
-## 🧠 Bonuses & Stats
+## 💠 Bonuses and Stat Scaling
 
-To add stats or bonuses when socketed, use `bonuses-by-level`:
+Gems can provide dynamic stat boosts based on their level:
 
 ```yaml
 bonuses-by-level:
   '1':
     item-stats:
       DODGE_RATE: 2.0
-    damage-types: { }
-    defense-types: { }
+  '2':
+    item-stats:
+      DODGE_RATE: 2.5
+  '3':
+    item-stats:
+      DODGE_RATE: 3.0
 ```
-
-This supports level scaling and stat customization.
 
 ---
 
-## 🔮 Fabled Skills
+## 🧬 Assigning Skills to Gems
 
-Gems can activate **Fabled Skills** when socketed. Skills may be passive or trigger-based:
+To attach a skill to a gem, use the `skills` section. This defines the skill ID, its level, and how it appears in lore:
 
 ```yaml
-fabled-skills:
-  default:
-    skills:
-      - agility_dash
-    passive: true
-    trigger-type: NONE
+skills:
+  ability-1:
+    level: 1
+    lore-format:
+      - '&bSample Ability: &7[&f%level%&7]'
 ```
 
-| Field | Description |
-|-------|-------------|
-| `skills` | List of skill IDs from your Fabled skill definitions |
-| `passive` | If true, the skill is always active |
-| `trigger-type` | One of the following: `NONE`, `ON_HIT`, `ON_KILL`, `ON_DAMAGE`, `ON_HEAL`, `ON_DEATH`, `ON_CRIT`, `ON_CAST` |
+You can add multiple skills using different keys (e.g. `ability-2`, `passive`, etc.).
 
 ---
 
-## 📘 Example: Nugget of Agility
+## 📘 Full Example: Nugget of Agility
 
 ```yaml
 material: GOLD_NUGGET
@@ -120,25 +120,18 @@ bonuses-by-level:
   '1':
     item-stats:
       DODGE_RATE: 2.0
-    damage-types: { }
-    defense-types: { }
   '2':
     item-stats:
       DODGE_RATE: 2.5
-    damage-types: { }
-    defense-types: { }
   '3':
     item-stats:
       DODGE_RATE: 3.0
-    damage-types: { }
-    defense-types: { }
 
-fabled-skills:
-  default:
-    skills:
-      - agility_dash
-    passive: true
-    trigger-type: NONE
+skills:
+  agility_dash:
+    level: 1
+    lore-format:
+      - '&bAgility Dash: &7[&f%level%&7]'
 
 target-requirements:
   level:
@@ -154,12 +147,12 @@ target-requirements:
 
 ---
 
-## 🧪 How to Add a New Gem
+## ➕ Adding a New Gem
 
-1. Create a new file in `plugins/Divinity/modules/gems/items/`
-2. Fill in your gem configuration using the structure above
+1. Create a new `.yml` file in `plugins/Divinity/modules/gems/items/`
+2. Fill in the gem's material, name, stats, skills, etc.
 3. Reload the plugin or restart your server
-4. Test the gem on gear with compatible sockets
+4. Test the gem by socketing it into compatible gear
 
 ---
 
