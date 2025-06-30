@@ -1,4 +1,3 @@
-```markdown
 # 🛡️ rune_resist.yml
 
 The Runes module allows players to socket magical runes into their gear, granting potion effect-based buffs when equipped. This page documents the Rune of Resistance configuration.
@@ -13,6 +12,7 @@ plugins/Divinity/modules/runes/items/rune_resist.yml
 
 ## 🧾 Configuration
 
+```yaml
 material: PRISMARINE_SHARD
 name: Rune of Resistance
 lore:
@@ -41,6 +41,7 @@ target-requirements:
   module:
     - '*'
   socket: default
+```
 
 ---
 
@@ -69,4 +70,3 @@ target-requirements:
 ## 🔗 Back to Hub
 
 [← Return to Runes Module](../../runes)
-```
