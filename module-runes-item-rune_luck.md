@@ -60,7 +60,7 @@ target-requirements:
 | `uses-by-level`         | Sets how many times the rune can be used (once here). |
 | `success-rate-by-level` | Sets socket success chance by level or formula. |
 | `socket-display`        | Text added to the item on successful socket. |
-| `effect`                | The Bukkit effect applied (`LUCK`). |
+| `effect`                | The Bukkit potion effect applied (`RESISTANCE`).<br>➡ A full list of valid effects can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html). |
 | `target-requirements`   | Controls where this rune can be socketed:
   - `type`: Only applies to `WEAPON` items.
   - `level`: Requires item level of at least 10.
