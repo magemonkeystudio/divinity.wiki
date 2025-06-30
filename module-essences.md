@@ -1,6 +1,6 @@
 # ✴️ Essences Module
 
-The **Essences** module defines magical essences — special items that apply effects, enhancements, or visual traits when socketed into gear. Each essence is configured individually and can display particle effects, have socketing restrictions, and support success chance mechanics.
+The **Essences Module** defines magical essences — special items that apply effects, enhancements, or visual traits when socketed into gear. Each essence supports restrictions, visual effects, success rates, and usage limits.
 
 ---
 
@@ -12,83 +12,77 @@ Essences are stored in:
 plugins/Divinity/modules/essences/
 ```
 
-- `items/` — Contains individual essence files (e.g. `embers.yml`)
+- `items/` — Contains individual essence files (e.g., `embers.yml`)
 - `merchant.yml` — Configures the merchant socketing GUI (see [[essence-merchant]])
 - `settings.yml` — Global settings and GUI behavior (see [[essence-settings]])
-
-Each file in `items/` represents a separate essence item.
 
 ---
 
 ## 🧱 Defining Essences
 
-You must manually create each essence file inside the `items/` folder. Here's a basic file structure:
+Essences are defined as `.yml` files under `items/`. File name becomes the internal ID.
+
+Example path:
 
 ```
-plugins/Divinity/modules/essences/items/example.yml
+plugins/Divinity/modules/essences/items/essence_trail.yml
 ```
 
 ---
 
-## 🧪 Full Example with Field Breakdown
+## 🧪 Full Example
 
 ```yaml
-material: GLOWSTONE_DUST                      # Vanilla Minecraft material
-name: Essence of Trail                        # Display name
-lore:                                         # Tooltip shown when hovering
+material: GLOWSTONE_DUST
+name: Essence of Trail
+lore:
   - '&7Creates a &fLight Trail %ITEM_LEVEL_ROMAN% &7behind you.'
-socket-display: '&eLight Trail %ITEM_LEVEL_ROMAN%'  # Display name when socketed
-enchanted: true                               # Adds glow effect
-item-flags:                                   # Hides attributes and enchantments
+socket-display: '&eLight Trail %ITEM_LEVEL_ROMAN%'
+enchanted: true
+item-flags:
   - '*'
-tier: common                                  # Rarity tier
+tier: common
 
-level:                                        # Level range of the essence
+level:
   min: 1
   max: 1
 
-uses-by-level:                                # Number of socketing uses per level
+uses-by-level:
   '1': 1
 
-success-rate-by-level:                        # Socketing success rate
-  '1': '75'                                   # 75% flat
-  '2': 30 * %ITEM_LEVEL%                      # Dynamic by item level
-  '3': '30:50'                                # Range: 30–50%
+success-rate-by-level:
+  '1': '75'
 
-effect:                                       # Particle effect when socketed
-  type: FOOT                                  # Where to render effect (see below)
-  name: REDSTONE:225,225,125                  # Particle type with optional RGB
-  speed: 0.2                                  # Particle velocity
-  amount: 15                                  # Number of particles
-  offset-x: 0.25                              # Spread in X direction
-  offset-y: 0.1                               # Spread in Y direction
-  offset-z: 0.25                              # Spread in Z direction
+effect:
+  type: FOOT
+  name: REDSTONE:225,225,125
+  speed: 0.2
+  amount: 15
+  offset-x: 0.25
+  offset-y: 0.1
+  offset-z: 0.25
 
-target-requirements:                          # Restrict what items this can apply to
+target-requirements:
   type:
-    - ARMOR                                   # Must be armor
+    - ARMOR
   level:
-    '1': 10                                   # Item must be at least level 10
+    '1': 10
   module:
-    - '*'                                     # Works on any module
-  socket: default                             # Must use default socket type
+    - '*'
+  socket: default
 ```
 
 ---
 
 ## ✨ Particle Effects
 
-The `effect` section controls visual effects emitted by a socketed item.
+Control ambient visuals with the `effect:` section.
 
-### Valid `type` Values
+### `type` Options
 
-These correspond to internal effect locations:
-
-- `SELF` — Effects spawn around the player
-- `FOOT` — Effects trail at the player's feet
-- `HEAD` — Effects appear above the player's head
-
-These are defined by the plugin’s internal `EssenceEffectTargetType`.
+- `SELF` — Around player
+- `FOOT` — Trails at feet
+- `HEAD` — Above head
 
 ### Example
 
@@ -105,27 +99,25 @@ effect:
 
 ---
 
-## 🧪 Socketing Mechanics
+## 🎯 Socketing Mechanics
 
-Essences can include socketing success rates and usage limits:
+Socket behavior is configured per level:
 
 ```yaml
 success-rate-by-level:
-  '1': '75'               # Flat chance
-  '2': 30 * %ITEM_LEVEL%  # Formula-based chance
-  '3': '30:50'            # Range-based chance
+  '1': '75'
+  '2': 30 * %ITEM_LEVEL%
+  '3': '30:50'
 
 uses-by-level:
-  '1': 3                  # Essence can be used 3 times at level 1
+  '1': 3
 ```
-
-These are evaluated when players attempt to apply the essence to a target item.
 
 ---
 
-## 🎯 Target Requirements
+## 📐 Target Restrictions
 
-Essences can restrict which items they are valid for using the `target-requirements` section:
+Control which items the essence can socket into:
 
 ```yaml
 target-requirements:
@@ -138,30 +130,36 @@ target-requirements:
   socket: default
 ```
 
-Essences can limit their usage by:
-- Item type (ARMOR, WEAPON, etc.)
-- Minimum item level
-- Required module
-- Socket group name
+---
+
+## 📋 Commands & Permissions
+
+| Command | Description | Permission |
+|--------|-------------|------------|
+| `/essence merchant <player> [force<true/false>]` | Open merchant socket GUI for player | `divinity.essence.merchant` |
+| `/essence help` | Show help page | `divinity.essence.help` |
+| `/essence get <id> [level] [amount]` | Get an essence item | `divinity.essence.get` |
+| `/essence give <player> <id> [level] [amount]` | Give an essence to a player | `divinity.essence.give` |
+| `/essence drop <world> <x> <y> <z> <id> [level] [amount]` | Drop essence in world | `divinity.essence.drop` |
+| `/essence list [page]` | List defined essence items | `divinity.essence.list` |
+| `/essence reload` | Reload the module | `divinity.essence.reload` |
 
 ---
 
-## 🧱 Example Visual Effect Essences
+## 🌟 Visual Effect Examples
 
-These examples demonstrate particle effects using the `effect` field. You can view their configs in these pages:
+Each linked page below includes full YAML examples:
 
-- [[essence-embers]] – Emits orange flame particles
-- [[essence-frost]] – Trails icy particles
-- [[essence-spores]] – Produces drifting green spores
-- [[essence-sparks]] – Creates redstone spark bursts
-- [[essence-shadows]] – Releases black smoke trails
-- [[essence-bloom]] – Petal particles bloom around the player
-- [[essence-radiance]] – Glows with yellow aura particles
-- [[essence-storm]] – Crackles with static-like effects
-- [[essence-void]] – Swirls with dark portal particles
-- [[essence-ascension]] – Releases soul particles from below
-
-Each page includes full YAML files to copy or customize.
+- [[essence-embers]] – Orange flames
+- [[essence-frost]] – Icy trails
+- [[essence-spores]] – Green spores
+- [[essence-sparks]] – Redstone sparks
+- [[essence-shadows]] – Smoke trails
+- [[essence-bloom]] – Blooming petals
+- [[essence-radiance]] – Yellow glow
+- [[essence-storm]] – Electric bursts
+- [[essence-void]] – Portal particles
+- [[essence-ascension]] – Rising soul effect
 
 ---
 
@@ -172,3 +170,4 @@ Each page includes full YAML files to copy or customize.
 - [[essence-settings]]
 - [[module-drops]]
 - [[actions-system-hub]]
+- [[Home|home]]
