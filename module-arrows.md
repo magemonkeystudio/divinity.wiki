@@ -10,8 +10,8 @@ The Arrows module consists of:
 
 - `settings.yml` – Global settings for the arrow system (e.g., velocity, gravity, sound).
 - `items/` – Folder containing individual arrow definitions (`*.yml` files).
-
-Each file in the `items/` directory defines a single custom arrow item.
+- `plugins/Divinity/item_stats/ammo.yml` – Controls which projectile types (e.g., ARROW, SNOWBALL) are allowed.  
+  → See: [[item_stats-ammo|More on ammo.yml]]
 
 ---
 
@@ -39,20 +39,35 @@ The following example arrow files are included by default and **explained in det
 - [[snowball_explosive.yml|Arrows: Explosive Snowball]]
 - [[uncommon-magic-ammunition.yml|Arrows: Uncommon Magic Ammunition]]
 
-Each page walks through the full YAML file and explains what each field does and how the item behaves in-game.
+---
+
+## 💬 Commands
+
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/arrows help` | Show help page | `divinity.arrows.help` |
+| `/arrows get <id> [level] [amount]` | Get a module item | `divinity.arrows.get` |
+| `/arrows give <player> <id> [level] [amount]` | Give a module item to a player | `divinity.arrows.give` |
+| `/arrows drop <world> <x> <y> <z> <id> [level] [amount]` | Drop the specified item in the world | `divinity.arrows.drop` |
+| `/arrows list [page]` | List all defined module items | `divinity.arrows.list` |
+| `/arrows reload` | Reload the module | `divinity.arrows.reload` |
 
 ---
 
-## 🔁 Related Features
+## 🧱 Allowed Projectile Types
 
-- Arrows can trigger:
-  - Particles
-  - Sounds
-  - Custom damage
-  - Stat bonuses
-  - Class or level requirements
-  - Skills (requires [[Fabled|https://github.com/magemonkeystudio/fabled/wiki]])
+Allowed projectile types for custom arrow items are defined in:
+
+```
+plugins/Divinity/item_stats/ammo.yml
+```
+
+Only projectile types listed in this file (e.g., `ARROW`, `SNOWBALL`, `EGG`) will function properly. Using unsupported types may result in items that cannot be fired or triggered.
+
+👉 See the [[item_stats-ammo]] page for detailed information.
 
 ---
 
-Return to: [[Home|home]]
+## 🔗 Return to Home
+
+[← Return to Home](home)
