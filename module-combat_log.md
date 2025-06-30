@@ -1,12 +1,23 @@
-# Combat Log Module
+# ⚔️ Combat Log Module
 
 The Combat Log module provides detailed, interactive logs of recent combat encounters for players. It includes features like floating damage indicators, action bar notifications, and a `/log` command to review recent fights.
 
 ---
 
+## 📁 Source Folder
+
+```
+plugins/Divinity/modules/combat_log/
+├── settings.yml
+```
+
+No item files are required for this module.
+
+---
+
 ## ⚙️ Configuration Overview
 
-Located in `modules/combat_log/settings.yml` or injected programmatically, configuration controls are nested under:
+Found in `settings.yml` or generated automatically.
 
 ```yaml
 general:
@@ -37,18 +48,17 @@ general:
           name: '&d&l[Weapon]'
 ```
 
-> These settings determine what gets displayed in the combat log and how it’s formatted per message.
+These fields control combat log formatting, hover text, and dynamic placeholders.
 
 ---
 
 ## 📊 Message Indicators (Floating Damage)
 
-When enabled, holograms appear on combat events showing:
+If enabled, holograms will appear over targets showing:
 
-- **%damage%** for each damage type (e.g. Physical, Fire, Poison).
-- **%block%**, **%dodge%**, or **%critical%** effects.
-
-Configured via:
+- **%damage%** with color-coded damage types.
+- **%critical%**, **%block%**, or **%dodge%** results.
+- **%healing%** indicators for regen or support.
 
 ```yaml
 indicators:
@@ -62,37 +72,29 @@ indicators:
       healing: "&a+%hp%"
 ```
 
-> Requires **HolographicDisplays** plugin to display in-game indicators.
+> Requires **HolographicDisplays** plugin to render holograms.
 
 ---
 
-## 🔧 Command: `/log`
+## 💬 Commands
 
-Players can run `/log` to view their most recent combat logs.
-
-- Each log entry shows time, main text, and interactive buttons for:
-  - Damage types
-  - Defense stats
-  - Damage breakdown (e.g., critical %, blocked %, modifiers)
-  - Weapon used
-
-> Tooltips and item previews are shown using clickable text elements.
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/combatlog log` | View latest combat log | `divinity.combatlog.log` |
+| `/combatlog help` | Show help page | `divinity.combatlog.help` |
+| `/combatlog reload` | Reload the module | `divinity.combatlog.reload` |
 
 ---
 
-## 📌 Notes
+## 📝 Notes
 
-- The module ignores zero-damage hits if `ignore-zero-damage: true`.
-- Logs are only stored temporarily per player and capped at `max-amount`.
-- Combat logs are available to the victim and optionally the attacker.
+- Logs are only available for recent combat and capped by `max-amount`.
+- Both attacker and victim can receive logs, if enabled.
+- Combat logs are interactive, with clickable damage types, tooltips, and weapon details.
+- If `ignore-zero-damage: true` is set, logs skip entries where no damage occurred.
 
 ---
 
-## 📁 Source Folder
+## 🔗 Return to Home
 
-```
-modules/combat_log/
-├── settings.yml (auto-generated or manually created)
-```
-
-No manual item definitions are required for this module.
+[← Return to Home](home)
