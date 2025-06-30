@@ -58,4 +58,4 @@ plugins/Divinity/modules/sets/settings.yml
 
 ## 🔗 Back to Modules
 
-[← Return to Modules List](../Home)
+[← Return to Modules List](Home)
