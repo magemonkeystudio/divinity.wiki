@@ -61,7 +61,7 @@ target-requirements:
 | `uses-by-level`        | How many uses are granted per level. |
 | `success-rate-by-level`| Socketing success rate per level. Can be fixed (`'75'`), formula-based (`'30 * %ITEM_LEVEL%'`), or a range (`'30:50'`). |
 | `socket-display`       | What shows in the item's socket display after being applied. |
-| `effect`               | The potion effect granted by this rune. Must be a valid Bukkit potion effect name. |
+| `effect`                | The Bukkit potion effect applied (`RESISTANCE`).<br>➡ A full list of valid effects can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html). |
 | `skull-hash`           | Custom texture applied to the `PLAYER_HEAD`. See below. |
 | `target-requirements`  | Restricts valid items this rune can be applied to: here only chestplates of level 10+ are valid. |
 | `socket`               | Defines the socket group this rune belongs to (e.g., `default`). |
