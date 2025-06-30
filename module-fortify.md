@@ -56,11 +56,22 @@ target-requirements:
     - '*'
 ```
 
----
+### 🔍 Field Breakdown
 
-## 🎯 Valid `type` Values
+| Field | Description |
+|-------|-------------|
+| `material` | Minecraft item used as the base (e.g., `NETHERITE_UPGRADE_SMITHING_TEMPLATE`) |
+| `name` | Display name with color codes |
+| `tier` | Optional tier label used by some modules |
+| `enchanted` | Adds glowing visual effect |
+| `item-flags` | Controls hidden visual attributes (`'*'` hides all) |
+| `level` | Minimum and maximum levels for the fortify item |
+| `uses-by-level` | Number of times this item can be used at each level |
+| `target-requirements` | Filters which items can be fortified, by type, level, and module |
 
-From `TargetItemType`:
+### 🎯 Valid `type` Values
+
+These values control what item categories the fortify tool applies to:
 
 - `ALL`
 - `ARMOR`
@@ -74,9 +85,22 @@ From `TargetItemType`:
 
 - Players drag the Fortify item onto a compatible item.
 - The plugin checks all `target-requirements`.
-- If valid, the item is fortified (e.g., higher level).
+- If valid, the item is fortified (e.g., increases item level or unlocks power).
 - The fortify item loses a use.
 - There is no GUI, success rate, or failure logic by default.
+
+---
+
+## 🪨 Example Fortify Stones
+
+These pages provide working examples:
+
+- [[fortify-stone_essence]] – Fortifies items socketed with essences  
+- [[fortify-stone_gem]] – Fortifies items with gems  
+- [[fortify-stone_refine]] – Fortifies refined gear  
+- [[fortify-stone_rune]] – Fortifies items socketed with runes  
+
+Each one represents a file placed under `modules/fortify/items/`.
 
 ---
 
@@ -92,19 +116,6 @@ From `TargetItemType`:
 | `/fortify drop <world> <x> <y> <z> <id> [level] [amount]` | Drop a fortify item at coordinates | `divinity.fortify.drop` |
 | `/fortify list [page]` | List defined fortify items | `divinity.fortify.list` |
 | `/fortify reload` | Reload the module | `divinity.fortify.reload` |
-
----
-
-## 🪨 Example Fortify Stones
-
-These pages provide working examples:
-
-- [[fortify-stone_essence]] – Fortifies items socketed with essences  
-- [[fortify-stone_gem]] – Fortifies items with gems  
-- [[fortify-stone_refine]] – Fortifies refined gear  
-- [[fortify-stone_rune]] – Fortifies items socketed with runes  
-
-Each one represents a file placed under `modules/fortify/items/`.
 
 ---
 
