@@ -82,4 +82,4 @@ This allows visual theming of runes using head textures.
 ---
 ## 🔗 Back to Hub
 
-[← Return to Runes Module](../../runes)
+[← Return to Runes Module](module-runes)
