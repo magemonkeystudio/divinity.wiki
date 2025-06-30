@@ -60,7 +60,7 @@ target-requirements:
 | `uses-by-level`        | Number of uses granted at the defined item levels. |
 | `success-rate-by-level`| Defines socket success probabilities. Accepts static values, formulas, or ranges. |
 | `socket-display`       | Text that appears on the item when the rune is successfully socketed. |
-| `effect`               | Bukkit potion effect type applied (must be valid like `JUMP`, `SPEED`, etc). |
+| `effect`                | The Bukkit potion effect applied (`RESISTANCE`).<br>➡ A full list of valid effects can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html). |
 | `target-requirements`  | Restricts which items the rune can be used on:
   - `type`: Only applies to `boots`.
   - `level`: Requires item level of 10, 20, or 30 depending on rune level.
