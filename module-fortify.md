@@ -58,7 +58,7 @@ target-requirements:
 
 ---
 
-## 🎯 Valid `type` values
+## 🎯 Valid `type` Values
 
 From `TargetItemType`:
 
@@ -77,6 +77,21 @@ From `TargetItemType`:
 - If valid, the item is fortified (e.g., higher level).
 - The fortify item loses a use.
 - There is no GUI, success rate, or failure logic by default.
+
+---
+
+## 📋 Commands & Permissions
+
+| Command | Description | Permission |
+|--------|-------------|------------|
+| `/fortify fortify <item> <level>` | Fortifies an item with a specified level | `divinity.fortify.fortify` |
+| `/fortify unfortify` | Removes fortify state from an item | `divinity.fortify.unfortify` |
+| `/fortify help` | Show help page | `divinity.fortify.help` |
+| `/fortify get <id> [level] [amount]` | Get a fortify item | `divinity.fortify.get` |
+| `/fortify give <player> <id> [level] [amount]` | Give fortify item to a player | `divinity.fortify.give` |
+| `/fortify drop <world> <x> <y> <z> <id> [level] [amount]` | Drop a fortify item at coordinates | `divinity.fortify.drop` |
+| `/fortify list [page]` | List defined fortify items | `divinity.fortify.list` |
+| `/fortify reload` | Reload the module | `divinity.fortify.reload` |
 
 ---
 
@@ -99,3 +114,4 @@ Each one represents a file placed under `modules/fortify/items/`.
 - [[module-essences]]
 - [[editor-sockets]]
 - [[actions-system-hub]]
+- [[Home|home]]
