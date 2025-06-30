@@ -1,24 +1,24 @@
 # 🎁 Drops Module
 
-The **Drops** module allows you to configure custom loot tables for mobs and entities. You can control which items drop, their chances, levels, and even run actions or give money.
+The **Drops Module** allows you to configure loot tables that roll items, currency, or actions when mobs are killed. These tables can be linked to both vanilla and MythicMobs.
 
 ---
 
 ## 📦 How It Works
 
-Each drop table is defined in its own YAML file inside:
+Each drop table is defined as a YAML file in:
 
 ```
 plugins/Divinity/modules/drops/
 ```
 
-You can create one drop table per mob, boss, or scenario. These drop tables are then **linked to mobs** using a separate binding configuration.
+These are then linked to mobs using **mob linkage files** which assign one or more drop tables to specific mobs.
 
 ---
 
 ## 🔗 Linking Drops to Mobs
 
-To apply a drop table to a mob, you must create a linkage file. This connects a mob (vanilla or MythicMob) to one or more drop tables:
+To link a mob to a drop table, use a linkage file:
 
 ```yaml
 chance: 100.0
@@ -31,28 +31,20 @@ drop-tables:
   - drownedofficer
 ```
 
-### 📝 Important Notes
-
-- The example above uses **MythicMobs**, which requires the **MythicMobs plugin** to function.
-- To use drops with **vanilla mobs**, use the `vanilla-mobs:` list and provide entity names like `ZOMBIE`, `SKELETON`, `WITHER`, etc.
-- You can list multiple mob types in either list.
-
-### 🔑 Fields
-
-| Field           | Description                                                                 |
-|------------------|-----------------------------------------------------------------------------|
-| `chance`         | Chance to activate any drop table when the mob dies                        |
-| `roll-once`      | If true, only one drop table is selected randomly                          |
-| `vanilla-mobs`   | List of Bukkit entity types (e.g., `ZOMBIE`, `SKELETON`)                   |
-| `mythic-mobs`    | Internal names of MythicMobs (requires MythicMobs plugin)                  |
-| `drop-tables`    | References to drop table filenames (without `.yml`) in the `drops/` folder |
-| `prevent-from`   | Optional blacklist for modules that should not trigger this drop config    |
+| Field           | Description                                                           |
+|----------------|-----------------------------------------------------------------------|
+| `chance`        | Chance (in %) that the drop tables will be activated                 |
+| `roll-once`     | If true, only one drop from the pool is rolled                       |
+| `vanilla-mobs`  | Bukkit entity names (e.g., `ZOMBIE`, `SKELETON`, etc.)               |
+| `mythic-mobs`   | MythicMobs internal names (plugin required)                          |
+| `drop-tables`   | List of drop table file names (no `.yml` extension)                  |
+| `prevent-from`  | Optional blacklist of modules that can't trigger the drop            |
 
 ---
 
 ## 🧰 Drop Table Format
 
-This is what the referenced drop table (`drownedofficer.yml`) looks like:
+Example: `drownedofficer.yml`
 
 ```yaml
 name: '&fDrowned Officer'
@@ -103,8 +95,6 @@ items:
 
 ## 💰 Non-Item Rewards
 
-You can give money directly using the `non-items:` section:
-
 ```yaml
 non-items:
   money:
@@ -114,64 +104,53 @@ non-items:
     allow-decimals: false
 ```
 
+This provides currency directly to the killer, rolled based on the `chance` and `min/max-amount`.
+
 ---
 
 ## 🎁 Item Drops
 
-Define items under the `items:` section with full support for custom modules and conditions.
-
-### 🔑 Fields
-
-| Field                 | Description                                               |
-|----------------------|-----------------------------------------------------------|
-| `chance`             | Drop chance (in %) for this reward                        |
-| `module-id`          | The module the item belongs to (e.g. `custom_items`)      |
-| `item-id`            | The item file name (without extension)                   |
-| `min/max-amount`     | Amount range to drop                                      |
-| `min/max-level`      | Which item levels to roll                                 |
-| `additional-conditions` | Conditions from the Actions system (optional)         |
-| `actions-on-drop`    | Triggered effects like particles or commands on drop      |
+| Field                 | Description                                          |
+|----------------------|------------------------------------------------------|
+| `chance`             | % chance the item will drop                          |
+| `module-id`          | The module the item belongs to (e.g., `custom_items`)|
+| `item-id`            | File name of the item definition (no `.yml`)         |
+| `min/max-amount`     | Quantity range of the item                           |
+| `min/max-level`      | Levels at which the item can roll                    |
+| `additional-conditions` | Optional conditions from the Actions system      |
+| `actions-on-drop`    | Optional particle, command, or effect triggers       |
 
 ---
 
-## 🎯 Drop Behavior
+## 🎯 Drop Mechanics
 
-- All items and commands are rolled independently unless `roll-once: true`.
-- Level penalty (if enabled) can reduce reward chances if the player overlevels the mob.
-- Regions, worlds, and biomes can be restricted using whitelists and blacklists.
-
----
-
-## 🔐 Permissions
-
-No player permissions are required to receive drops. However, make sure commands used in drops (e.g. `/eco give`) are safe to run from console.
+- Items roll independently unless `roll-once: true`.
+- You can blacklist regions with `region-blacklist`.
+- `world-whitelist` and `biome-whitelist` allow environment-based loot control.
+- Level penalty can scale down drops when over-leveled.
 
 ---
 
-## 📁 File Structure
+## 🔧 Commands & Permissions
 
-```
-plugins/Divinity/modules/drops/
-  drownedofficer.yml       # Drop table
-  zombieelite.yml          # Another drop table
-  bosslink.yml             # Mob → Drop Table bindings
-```
-
-Each drop table must be referenced by at least one mob linkage file.
+| Command | Description | Permission |
+|--------|-------------|------------|
+| `/drops drop <player> <table_id> [level]` | Roll a drop table and drop result at the player's feet | `divinity.drops.drop` |
+| `/drops give <player> <table_id> [level]` | Roll a drop table and directly give items | `divinity.drops.give` |
+| `/drops help` | Show help page | `divinity.drops.help` |
+| `/drops reload` | Reload the drops module | `divinity.drops.reload` |
 
 ---
 
 ## 🧪 Tips
 
-- Always define both a **drop table file** and a **mob linkage file**.
-- Use realistic chances — e.g., 100% for core rewards, 1–10% for rare loot.
-- `actions-on-drop` can trigger effects when a drop is given.
-- Combine this with [[Custom Items|module-custom_items]] and [[Essences|module-essences]] for rich RPG progression.
+- Use `roll-once: true` if you only want one result per mob death.
+- Combine with [[module-custom_items]] and [[module-essences]] for richer loot progression.
+- Use the Actions system for custom effects or requirements.
+- Drop money or run commands directly via `non-items` and `actions-on-drop`.
 
 ---
 
-## 📚 Related Pages
+## 🏠 Return to Home
 
-- [[Modules Hub|modules]]
-- [[Actions System Hub|actions-system-hub]]
-- [[Custom Items|module-custom_items]]
+[← Return to Home](home)
