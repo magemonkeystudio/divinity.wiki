@@ -1,19 +1,30 @@
-# Consumables
+# 🍷 Consumables Module
 
-The **Consumables** module allows players to use items like potions or food to gain temporary effects, restore health, and more. Items can be restricted by class, level, and usage limits, and can even execute commands or trigger effects when used.
+The **Consumables Module** allows players to use special items (like potions or food) that apply buffs, restore health or hunger, and trigger commands or effects. Items can have cooldowns, target logic, class/level requirements, and more.
 
 ---
 
-## ⚙️ Configuration
+## 📁 File Structure
 
-File: `modules/consumables/settings.yml`
+```
+plugins/Divinity/modules/consumables/
+├── items/                # All custom consumables go here
+│   └── small_loot_potion.yml
+├── settings.yml          # Global config
+```
+
+---
+
+## ⚙️ Global Configuration
+
+**File:** `settings.yml`
 
 ```yaml
 command-aliases: consumables,consumes
 
 consuming:
-  allow-on-full-health: true   # Allow items to be consumed even when at full HP
-  allow-on-full-food: true     # Allow items to be consumed even when at full food
+  allow-on-full-health: true   # Allow usage at full HP
+  allow-on-full-food: true     # Allow usage at full hunger
 
 item-format:
   name: '%ITEM_NAME%'
@@ -23,9 +34,9 @@ item-format:
 
 ---
 
-## 🍷 Item Example
+## 🧪 Example: Small Loot Potion
 
-File: `modules/consumables/items/small_loot_potion.yml`
+**File:** `items/small_loot_potion.yml`
 
 ```yaml
 material: POTION
@@ -53,7 +64,7 @@ usage:
           self:
             - '[SELF]'
         conditions:
-          list: [ ]
+          list: []
           actions-on-fail: 'null'
         action-executors:
           - '[COMMAND_CONSOLE] ~message: qrpg buff %executor% stat LOOT_RATE 10 600; ~target: self;'
@@ -63,46 +74,54 @@ usage:
 
 ---
 
-## 🔧 Item Stats and Behavior
+## 🔍 Field Reference
 
-| Field           | Description                                                       |
-|----------------|-------------------------------------------------------------------|
-| `health`       | Amount of HP restored on use                                      |
-| `hunger`       | Hunger points restored                                             |
-| `saturation`   | Saturation points added                                            |
-| `cooldown`     | Cooldown before the item can be reused                             |
-| `usage.RIGHT`  | Actions performed when the player right-clicks with the item       |
-| `target-selectors` | Who receives the effect (e.g., `[SELF]`)                         |
-| `action-executors` | Commands, particles, sounds, or skill triggers on use          |
+| Field            | Description                                                  |
+|------------------|--------------------------------------------------------------|
+| `material`       | What item appears in-game                                    |
+| `effects`        | Controls health, hunger, and saturation gain                 |
+| `usage.RIGHT`    | Defines behavior on right-click                              |
+| `cooldown`       | Time before item can be used again                           |
+| `action-executors` | Executes commands, plays sounds, shows particles, etc.      |
+| `target-selectors` | Determines who the effects/actions apply to (`[SELF]`)     |
 
 ---
 
-## 🧪 Bonus: Integrating Fabled Skills
+## 🎯 Bonus: Fabled Skill Integration
 
-Using Fabled’s web editor, you can create and assign skills to consumable items with in-game commands. Here's an example configuration that executes a custom skill when the item is consumed:
+Consumables can trigger **Fabled** skills using this syntax:
 
 ```yaml
-usage:
-  RIGHT:
-    cooldown: 0
-    actions:
-      default:
-        conditions:
-          list: []
-          actions-on-fail: 'null'
-        action-executors:
-        - '[COMMAND_CONSOLE] ~message: class forcecast %target% potionofhealingq1; ~target: self;'
-        target-selectors:
-        - '[SELF] ~name: self;'
+action-executors:
+  - '[COMMAND_CONSOLE] ~message: class forcecast %target% potionofhealingq1; ~target: self;'
 ```
 
-This would cast the skill `potionofhealingq1` (as defined in your Fabled skill list) whenever the item is right-clicked.
+Replace `potionofhealingq1` with the skill defined in your Fabled skills list.
 
 ---
 
-## 🧬 Notes
+## 💬 Commands & Permissions
 
-- All consumable items must be registered in `modules/consumables/items/`
-- Skills used with consumables must be registered in Fabled
-- `%executor%` is dynamically replaced with the name of the player using the item
-- You can mix effects with commands and particles for deeper item interaction
+| Command | Description | Permission |
+|--------|-------------|------------|
+| `/consumables help` | Show help page | `divinity.consumables.help` |
+| `/consumables get <id> [level] [amount]` | Get an item | `divinity.consumables.get` |
+| `/consumables give <player> <id> [level] [amount]` | Give an item | `divinity.consumables.give` |
+| `/consumables drop <world> <x> <y> <z> <id> [level] [amount]` | Drop an item in the world | `divinity.consumables.drop` |
+| `/consumables list [page]` | List available consumables | `divinity.consumables.list` |
+| `/consumables reload` | Reload the module | `divinity.consumables.reload` |
+
+---
+
+## 📌 Notes
+
+- All consumables must be defined in the `items/` folder.
+- `%executor%` is auto-filled with the player who used the item.
+- You can mix actions like commands, particles, and sounds.
+- Conditions can be added to control when actions succeed or fail.
+
+---
+
+## 🔗 Return to Home
+
+[← Return to Home](home)
