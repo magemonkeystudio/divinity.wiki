@@ -62,24 +62,21 @@ target-requirements:
 
 ## 🔍 Field Breakdown
 
-- `material`: Minecraft item used as the base tool (e.g., `SHEARS`)
-- `name`, `lore`: Visual text shown to players
-- `tier`: Optional tier classification
-- `item-flags`: Visual modifiers (e.g., hide attributes or enchantments)
+| Field               | Description                                                        |
+|--------------------|--------------------------------------------------------------------|
+| `material`          | Base Minecraft item used for the extractor                        |
+| `name`, `lore`      | Display text shown to players                                     |
+| `tier`              | Optional tier used for classification                             |
+| `item-flags`        | Visual flags like hiding attributes or enchantments               |
+| `level`             | Min/max tool level range                                           |
+| `uses-by-level`     | Number of times it can be used per level                          |
+| `target-requirements` | Restricts which items can be extracted                          |
 
-### 🔢 `level`
+---
 
-Defines the tool’s supported level range.
+## 🎯 Valid `type` Values
 
-### ♻️ `uses-by-level`
-
-Higher levels allow more uses. Each use consumes a charge.
-
-### 🎯 `target-requirements`
-
-Controls what items the extractor can be used on.
-
-#### ✅ Valid `type` values:
+You can restrict extractors to certain item categories:
 
 - `ALL`
 - `ARMOR`
@@ -87,7 +84,7 @@ Controls what items the extractor can be used on.
 - `TOOL`
 - `SHIELD`
 
-You can combine multiple values:
+You can list multiple types:
 
 ```yaml
 type:
@@ -99,25 +96,39 @@ type:
 
 ## ⚙️ Global Settings
 
-If present, `settings.yml` controls extractor logic such as failure behavior or feedback.  
+If present, `settings.yml` controls extractor logic such as failure behavior, GUI feedback, or action hooks.  
 See: [[extractor-settings]]
 
 ---
 
 ## 🎮 Player Usage
 
-1. Players obtain an extractor item.
-2. Drag and drop it onto a socketed item in their inventory.
-3. If the item matches all `target-requirements`, extraction succeeds.
-4. The socketed item is removed and returned to the player.
-5. The extractor loses a use.
+1. Player obtains an extractor item.
+2. Drag and drop it onto a compatible socketed item.
+3. If the target passes `target-requirements`, extraction is allowed.
+4. The socketed item is removed and returned.
+5. The extractor loses one use.
+
+---
+
+## 📋 Commands & Permissions
+
+| Command | Description | Permission |
+|--------|-------------|------------|
+| `/extractor open <player> [force<true/false>]` | Open extractor GUI for player | `divinity.extractor.open` |
+| `/extractor help` | Show help page | `divinity.extractor.help` |
+| `/extractor get <id> [level] [amount]` | Get an extractor item | `divinity.extractor.get` |
+| `/extractor give <player> <id> [level] [amount]` | Give extractor item to player | `divinity.extractor.give` |
+| `/extractor drop <world> <x> <y> <z> <id> [level] [amount]` | Drop extractor item at coordinates | `divinity.extractor.drop` |
+| `/extractor list [page]` | List defined extractor items | `divinity.extractor.list` |
+| `/extractor reload` | Reload the module | `divinity.extractor.reload` |
 
 ---
 
 ## 📚 Related Pages
 
 - [[module-essences]]
-- [[essence-settings]]
-- [[module-sockets]]
 - [[extractor-settings]]
+- [[module-sockets]]
 - [[actions-system-hub]]
+- [[Home|home]]
