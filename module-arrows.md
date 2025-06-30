@@ -11,7 +11,7 @@ The Arrows module consists of:
 - `settings.yml` – Global settings for the arrow system (e.g., velocity, gravity, sound).
 - `items/` – Folder containing individual arrow definitions (`*.yml` files).
 - `plugins/Divinity/item_stats/ammo.yml` – Controls which projectile types (e.g., ARROW, SNOWBALL) are allowed.  
-  → See: [[item_stats-ammo|More on ammo.yml]]
+  → See: [[item_stats-ammo|item_stats-ammo.yml]]
 
 ---
 
