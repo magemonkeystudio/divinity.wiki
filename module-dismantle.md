@@ -1,28 +1,24 @@
 # 🛠️ Dismantle Module
 
-The **Dismantle** module allows players to break down gear into materials using configurable tools and reward definitions. This system supports gear recycling, crafting loops, and economy balancing.
+The **Dismantle Module** allows players to destroy items in exchange for rewards like materials, money, or commands. This system supports gear recycling, item economy balancing, and crafting loops.
 
 ---
 
 ## 📦 How It Works
 
-Players use a **Dismantle Tool** to destroy another item and receive materials or rewards.
-
-The system requires two components:
+Dismantling involves:
 
 1. A **dismantle tool item**  
-   ➤ Defined in: `plugins/Divinity/modules/dismantle/items`
+   → Located in: `plugins/Divinity/modules/dismantle/items`
 
 2. A matching **dismantle source file**  
-   ➤ Defined in: `plugins/Divinity/modules/dismantle/source`
+   → Located in: `plugins/Divinity/modules/dismantle/source`
 
-These must be configured together — a dismantle item will not work without a valid source file.
+Both must be configured — tools won't function without matching sources.
 
 ---
 
-## 🧰 Dismantle Tool Format
-
-A dismantle tool is a regular item that includes `target-requirements` to restrict what it can dismantle.
+## 🧰 Tool Item Format
 
 ```yaml
 material: SHEARS
@@ -49,23 +45,21 @@ target-requirements:
     - '*'
 ```
 
-Save this in `plugins/Divinity/modules/dismantle/items/`.
+This defines a dismantle item usable only on armor-type targets with at least level 1.
 
 ---
 
 ## 📁 Source Files (Reward Definitions)
 
-Each dismantle tool must be paired with a **source file**, which defines:
+Dismantle sources define:
 
-- Which items (by module, ID, or level) it can dismantle
-- What rewards can be generated
-- The cost, if any (e.g., XP or currency)
-- The GUI preview items
+- Input module
+- Accepted item IDs/levels
+- Output rewards
+- Preview display
+- Optional cost (e.g., XP)
 
-Save source files in:  
-`plugins/Divinity/modules/dismantle/source/`
-
-### Example
+Example file:
 
 ```yaml
 input-module: gems
@@ -107,48 +101,45 @@ output-by-item-id-level:
 
 ## 🎁 Reward Types
 
-You can define two types of rewards:
+- `item:` → Vanilla item with material, amount, and custom name/lore
+- `commands:` → Execute server commands like giving money, buffs, or custom drops
 
-- `item:` → Gives a vanilla Minecraft item using `material`, `amount`, `name`, and `lore`
-- `commands:` → Executes commands to give custom items or trigger effects
-
-You can combine both in a single reward entry if needed.
+You can mix both in one reward entry.
 
 ---
 
-## ⚠️ GUI Preview Behavior
+## ⚠ GUI Preview Behavior
 
-The dismantle GUI shows all potential rewards, but they are not guaranteed.
+Players see all possible rewards in the GUI preview, but only those that pass their `chance:` roll are granted.
 
-Each reward entry has a `chance:` — only entries that succeed their roll are granted.
-
-> The GUI preview shows the **maximum possible reward pool**, not the actual result.
-
-To help players understand this:
-- Add `%` indicators to preview names (e.g., `&7(15%)`)
-- Use lore or tutorial items to explain dismantling behavior
+Tips:
+- Use `&7(15%)` format in preview names
+- Explain mechanics via lore/tutorial signs
 
 ---
 
-## 🔐 Permissions
+## 🔧 Commands
 
-```yaml
-divinity.dismantle.use      # Allows using dismantle tools
-divinity.dismantle.bypass   # Bypasses restrictions or requirements
-```
-
----
-
-## 🧪 Tips
-
-- You **must** define matching source files or dismantle tools will do nothing.
-- Use `target-requirements` to restrict dismantling by item type, module, or level.
-- Combine with **Loot**, **Crafting**, and **Essences** for full RPG item loops.
-- Use preview names to show reward chances and reduce confusion.
+| Command | Description | Permission |
+|--------|-------------|------------|
+| `/dismantle help` | Show help page | `divinity.dismantle.help` |
+| `/dismantle open [player] [force:true/false]` | Open GUI (optionally force another player) | `divinity.dismantle.open` |
+| `/dismantle get <id> [level] [amount]` | Get a dismantle item | `divinity.dismantle.get` |
+| `/dismantle give <player> <id> [level] [amount]` | Give item to a player | `divinity.dismantle.give` |
+| `/dismantle drop <world> <x> <y> <z> <id> [level] [amount]` | Drop a dismantle item at coordinates | `divinity.dismantle.drop` |
+| `/dismantle list [page]` | View registered dismantle items | `divinity.dismantle.list` |
+| `/dismantle reload` | Reload the module | `divinity.dismantle.reload` |
 
 ---
 
-## 📚 Related Pages
+## 🧪 Usage Tips
 
-- [[Modules Hub|modules]]
-- [[Actions System Hub|actions-system-hub]]
+- Use `target-requirements` to limit dismantling by type, level, or module
+- Add lore to dismantle tools to teach players how they work
+- Pair with modules like `loot`, `crafting`, `essence`, and `worth` for deep systems
+
+---
+
+## 🏠 Return to Home
+
+[← Return to Home](home)
