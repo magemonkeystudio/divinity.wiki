@@ -71,4 +71,4 @@ target-requirements:
 
 ## 🔗 Back to Hub
 
-[← Return to Runes Module](../../runes)
+[← Return to Runes Module](module-runes)
