@@ -47,4 +47,5 @@ unbreakable: Sets if the item is unbreakable
 item-flags: These are the list of flags you would like to hide on the item. [Available Flags](https://web.archive.org/web/20220829170923/https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html)
 enchantments: List of enchantments you would like to add to the item
 tier: Sets the tier of the item. (you can add tiers in the main config.yml)
+skull-hash: Sets the texture of a player_head. (Requires the base64 encoded skull hash)
 ```
