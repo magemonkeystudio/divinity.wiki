@@ -71,13 +71,13 @@ Used for economy-based modules like `sell`, `repair`, and `worth.yml`. Vault mus
 ## 🎨 Custom Item Packs
 
 ### **ItemsAdder**  
-Prefix item materials with `ITEMSADDER:namespace_` to use ItemsAdder assets in any Divinity module.
+Prefix item materials with `ITEMSADDER_` to use ItemsAdder assets in any Divinity module.
 
 ### **Oraxen**  
 Prefix item materials with `ORAXEN_` to use Oraxen custom items in modules.
 
 ### **Nexo**  
-Prefix item materials with `Nexo_` to use Oraxen custom items in modules.
+Prefix item materials with `Nexo_` to use Nexo custom items in modules.
 
 ---
 
