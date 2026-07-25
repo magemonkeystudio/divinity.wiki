@@ -1,10 +1,12 @@
-# 15 — Item Hints
+# Item Hints
 
 Item Hints adds stack counts and optional glow to item displays.
 
 ## Files
 
-- Settings only: [`modules/item_hints/settings.yml`](../../src/main/resources/modules/item_hints/settings.yml)
+- Settings only: `modules/item_hints/settings.yml`
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/item_hints)
 
 ## Commands and permissions
 
@@ -14,6 +16,13 @@ Item Hints adds stack counts and optional glow to item displays.
 ## Configuration and example
 
 `glow.enabled` controls the effect. `ignored-items` can filter vanilla items, materials, names, lore fragments, or module IDs. Packet-based color matching is controlled separately in `engine.yml`.
+
+## Administrator notes
+
+- Colored glow depends on packet handling in `engine.yml`; test conflicts with protocol, scoreboard-team, glow, and packet plugins.
+- Keep ignored-name and ignored-lore filters specific so unrelated items are not silently excluded.
+- Large numbers of dropped glowing items can increase client and packet load; test busy farms and loot events.
+- Reload after filter changes and verify both new and already dropped items.
 
 <details>
 <summary><code>settings.yml</code> — bundled hint and glow filters</summary>
@@ -36,3 +45,5 @@ hint:
 ```
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

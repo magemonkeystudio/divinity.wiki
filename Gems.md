@@ -1,12 +1,14 @@
-# 12 — Gems
+# Gems
 
 Gems socket item stats and damage/defense bonuses. Gem merchants can sell socketing services.
 
 ## Files
 
-- Settings: [`modules/gems/settings.yml`](../../src/main/resources/modules/gems/settings.yml)
-- Items: `diamond_of_damage.yml`, `emerald_of_health.yml`, `gold_nugget_of_agility.yml`, `iron_nugget_of_defense.yml` in [`items/`](../../src/main/resources/modules/gems/items/)
-- Merchant: [`merchant.yml`](../../src/main/resources/modules/gems/merchant.yml)
+- Settings: `modules/gems/settings.yml`
+- Items: `diamond_of_damage.yml`, `emerald_of_health.yml`, `gold_nugget_of_agility.yml`, `iron_nugget_of_defense.yml` in `items/`
+- Merchant: `merchant.yml`
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/gems)
 
 ## Commands and permissions
 
@@ -18,6 +20,13 @@ Gems socket item stats and damage/defense bonuses. Gem merchants can sell socket
 ## Configuration and example
 
 Gem `bonuses-by-level` can fill `damage-types`, `defense-types`, and `item-stats`. `success-rate-by-level` accepts fixed values, formulas, or ranges.
+
+## Administrator notes
+
+- The bundled socket failure settings can destroy the target item. Review target/source destruction and socket wiping before launch.
+- Gem bonuses can compound across sockets, sets, classes, and base stats; calculate worst-case totals, not only one gem.
+- If the merchant is enabled, verify Vault prices and separate user/merchant GUI permissions.
+- Test duplicated gem IDs, success-rate ranges, full sockets, failure, old items, and items at each target requirement boundary.
 
 <details>
 <summary><code>items/diamond_of_damage.yml</code> — bundled multi-type damage gem</summary>
@@ -46,3 +55,5 @@ bonuses-by-level:
 ```
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

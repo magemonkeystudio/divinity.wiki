@@ -1,9 +1,13 @@
+# Arrows
+
 Arrows adds custom projectile items. Effects can be attached while the projectile is flying and when it hits.
 
 ## Files
 
-- Settings: [`modules/arrows/settings.yml`](../../src/main/resources/modules/arrows/settings.yml)
-- Items: `arrow_explosive.yml`, `arrow_flame.yml`, `arrow_pierce.yml`, `snowball_explosive.yml` in [`items/`](../../src/main/resources/modules/arrows/items/)
+- Settings: `modules/arrows/settings.yml`
+- Items: `arrow_explosive.yml`, `arrow_flame.yml`, `arrow_pierce.yml`, `snowball_explosive.yml` in `items/`
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/arrows)
 
 ## Commands and permissions
 
@@ -12,6 +16,13 @@ Alias: `arrows`. Shared `list`, `get`, `give`, `drop`, and `reload` commands req
 ## Configuration
 
 `settings.allow-infinity-enchant` controls whether Infinity can be used with custom arrows. Item effects are expressed with `bonuses-by-level`, `on-fly-actions`, and `on-hit-actions`.
+
+## Administrator notes
+
+- Keep `settings.allow-infinity-enchant` disabled unless unlimited custom ammunition is an intentional balance choice.
+- Projectile actions can create heavy particle, sound, targeting, and damage workloads. Test volleys under realistic player counts.
+- Verify custom arrows with bows, crossbows, Infinity, Multishot, PvP protection, party members, and unloaded chunks.
+- Item IDs come from filenames; renaming an arrow requires updating every drop table and command that references it.
 
 <details>
 <summary><code>items/arrow_explosive.yml</code> — bundled area-damage arrow</summary>
@@ -40,3 +51,5 @@ on-hit-actions:
 ```
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

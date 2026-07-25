@@ -1,12 +1,14 @@
-# 07 — Dismantle
+# Dismantle
 
 Dismantle consumes a configured tool and target item, then returns results from a source table.
 
 ## Files
 
-- Settings: [`modules/dismantle/settings.yml`](../../src/main/resources/modules/dismantle/settings.yml)
-- Tools: [`items/tool_armor.yml`](../../src/main/resources/modules/dismantle/items/tool_armor.yml), `tool_weapon.yml`
-- Results: [`source/table_default.yml`](../../src/main/resources/modules/dismantle/source/table_default.yml)
+- Settings: `modules/dismantle/settings.yml`
+- Tools: `items/tool_armor.yml`, `tool_weapon.yml`
+- Results: `source/table_default.yml`
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/dismantle)
 
 ## Commands and permissions
 
@@ -17,6 +19,13 @@ Dismantle consumes a configured tool and target item, then returns results from 
 ## Configuration and example
 
 `gui.item-slots` accepts targets and `result-slots` displays the configured output. Tool `target-requirements` decide what may be dismantled.
+
+## Administrator notes
+
+- Treat source tables as economy configuration. Calculate expected output value before allowing players to dismantle farmable items.
+- Require the narrowest target type, level, module, and tier ranges that fit the intended tool.
+- Test insufficient charges, invalid targets, full inventories, shift-clicking, disconnects, and GUI cancellation.
+- Grant `divinity.dismantle.gui` and `divinity.dismantle.cmd.open` only to the intended groups.
 
 <details>
 <summary><code>items/tool_armor.yml</code> — bundled armor tool</summary>
@@ -42,3 +51,5 @@ target-requirements:
 ```
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

@@ -1,11 +1,13 @@
-# 24 — Sets
+# Sets
 
 Sets group equipment into named collections and grant bonuses when a player wears enough elements.
 
 ## Files
 
-- Settings: [modules/sets/settings.yml](../../src/main/resources/modules/sets/settings.yml)
-- Set item: [modules/sets/items/wildcat.yml](../../src/main/resources/modules/sets/items/wildcat.yml)
+- Settings: modules/sets/settings.yml
+- Set item: modules/sets/items/wildcat.yml
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/sets)
 
 ## Commands and permissions
 
@@ -15,6 +17,13 @@ Sets group equipment into named collections and grant bonuses when a player wear
 ## Configuration and example
 
 elements maps set slots to material lists. bonuses.by-elements-amount activates bonuses at thresholds and can add item stats, damage/defense types, potion effects, and lore.
+
+## Administrator notes
+
+- Set elements match configured materials and names; verify ordinary or third-party equipment cannot activate bonuses accidentally.
+- Calculate every threshold together with gems, classes, refinements, and base item stats.
+- Entity stat refresh is controlled by the engine update interval, so test equip/unequip latency and rapid armor swaps.
+- Renaming a set file or element key can affect existing item lore and references; test old and newly generated pieces.
 
 <details>
 <summary>items/wildcat.yml — bundled Wild Cat set</summary>
@@ -43,3 +52,5 @@ bonuses:
 ~~~
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

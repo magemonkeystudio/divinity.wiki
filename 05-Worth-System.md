@@ -1,3 +1,5 @@
+# 05 - Worth System
+
 Main file: `plugins/Divinity/worth.yml`
 
 Worth is the base value used by economy-facing features. `worth.yml` owns the number; the Sell module owns the selling GUI and flow.
@@ -22,4 +24,12 @@ worth-calculator: {}
 
 Start with common drops and custom items, then test the Sell GUI. If a module applies a multiplier, adjust the base value before changing the multiplier.
 
-See [10 — Modules](10-Modules.md) → [Sell](modules/20-sell.md).
+## Administrator notes
+
+- The bundled `worth.yml` is empty, so economy features require server-specific prices before they are useful.
+- Back up the file and spreadsheet-test representative item values before importing a large price table.
+- Verify Vault and exactly one supported economy provider before enabling money-based repair, merchant, or selling features.
+- Test stack sizes, custom items, damaged items, generated items, and items with `SALE_PRICE` to prevent duplication or unintended payouts.
+- Review Drops, Loot, Money, Repair, and Sell together; they form one economy loop.
+
+See [08 - Modules](08-Modules.md) and [Sell](Sell.md).

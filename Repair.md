@@ -1,11 +1,13 @@
-# 22 — Repair
+# Repair
 
 Repair restores durability through experience, materials, Vault money, or an anvil interaction.
 
 ## Files
 
-- Settings: [modules/repair/settings.yml](../../src/main/resources/modules/repair/settings.yml)
-- Item: [modules/repair/items/sample_tool.yml](../../src/main/resources/modules/repair/items/sample_tool.yml)
+- Settings: modules/repair/settings.yml
+- Item: modules/repair/items/sample_tool.yml
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/repair)
 
 ## Commands and permissions
 
@@ -16,6 +18,13 @@ Repair restores durability through experience, materials, Vault money, or an anv
 ## Configuration and example
 
 Enable or disable repair types under repair.types. Material groups map ingredients to eligible target materials; anvil.enabled and open-action control anvil support.
+
+## Administrator notes
+
+- EXP, MATERIAL, and VAULT repair types are independent. Disable any method that is not intentionally balanced.
+- Material wildcards such as `DIAMOND_*` and `IRON_*` can match more items after Minecraft updates; review them after upgrades.
+- Vault repair requires a working economy provider. Test insufficient funds, rounding, and provider outages.
+- Test anvil interaction, custom durability, unbreakable items, zero durability, stacked tools, full inventories, and GUI cancellation.
 
 <details>
 <summary>items/sample_tool.yml — bundled repair tool</summary>
@@ -45,3 +54,5 @@ target-requirements:
 ~~~
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

@@ -1,11 +1,13 @@
-# 14 — Item Generator
+# Item Generator
 
 Item Generator creates procedural items from material pools, tiers, names, stats, damage, defenses, sockets, and skills.
 
 ## Files
 
-- Settings: [`modules/item_generator/settings.yml`](../../src/main/resources/modules/item_generator/settings.yml)
-- Templates: [`items/common.yml`](../../src/main/resources/modules/item_generator/items/common.yml)
+- Settings: `modules/item_generator/settings.yml`
+- Templates: `items/common.yml`
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/item_generator)
 
 ## Commands and permissions
 
@@ -16,6 +18,13 @@ Item Generator creates procedural items from material pools, tiers, names, stats
 ## Configuration and example
 
 The `common.yml` template uses placeholders such as `%BASE_NAME%`, `%GENERATOR_STATS%`, and `%GENERATOR_SOCKETS_GEM%`. The `generator` section controls prefix/suffix chances and available materials.
+
+## Administrator notes
+
+- Random pools can produce combinations that are individually valid but overpowered together. Test minimum, average, and maximum rolls.
+- Generator IDs and referenced tier, stat, socket, skill, material, prefix, and suffix IDs must remain stable.
+- Use fixed levels and an explicit material while testing, then test random generation after the deterministic cases pass.
+- Generate large batches on staging to find invalid combinations and measure performance before connecting the generator to mob drops.
 
 <details>
 <summary><code>items/common.yml</code> — bundled generator template</summary>
@@ -43,3 +52,5 @@ generator:
 ```
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

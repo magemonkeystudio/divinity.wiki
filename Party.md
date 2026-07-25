@@ -1,10 +1,12 @@
-# 19 — Party
+# Party
 
 Party adds invitations, party chat, shared experience and drops, rolling, and teleporting.
 
 ## Files
 
-- Settings only: [modules/party/settings.yml](../../src/main/resources/modules/party/settings.yml)
+- Settings only: modules/party/settings.yml
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/party)
 
 ## Commands and permissions
 
@@ -21,6 +23,13 @@ The bundled defaults grant normal players the party feature and its player comma
 ## Configuration and example
 
 party.max-size, invite/teleport cooldowns, hooks, and size-permissions control party rules. Quest and level hooks require the corresponding integrations.
+
+## Administrator notes
+
+- Party size permissions, teleport cooldowns, shared experience, and drop modes affect progression and economy; test them together.
+- Enable level and quest hooks only when the selected integration is installed and compatible.
+- Test leader logout, disband, invite timeout, cross-world teleport, combat restrictions, death, reconnect, and server restart.
+- Grant moderation-sensitive commands such as `kick` and `disband` through explicit `divinity.party.cmd.*` nodes.
 
 <details>
 <summary>settings.yml — bundled party rules</summary>
@@ -47,3 +56,5 @@ hooks:
 ~~~
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

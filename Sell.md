@@ -1,11 +1,13 @@
-# 20 — Sell
+# Sell
 
 Sell provides a GUI that converts eligible items into currency using their worth.
 
 ## Files
 
-- Settings only: [modules/sell/settings.yml](../../src/main/resources/modules/sell/settings.yml)
-- Base values: [worth.yml](../../src/main/resources/worth.yml)
+- Settings only: modules/sell/settings.yml
+- Base values: worth.yml
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/sell)
 
 ## Commands and permissions
 
@@ -16,6 +18,13 @@ Sell provides a GUI that converts eligible items into currency using their worth
 ## Configuration and example
 
 The GUI accepts items in slots 0–44 and confirms with the sell button at slot 49. Change the label and lore without changing the button type ACCEPT.
+
+## Administrator notes
+
+- Sell requires intentional values in `worth.yml` and a working Vault economy provider.
+- Test every accepted item category: vanilla, custom, generated, damaged, refined, socketed, soulbound, and untradeable.
+- Verify shift-click, stacked items, full inventories, GUI close, disconnect, death, and economy-provider failure cannot duplicate value.
+- Grant `divinity.sell.gui` separately from the command used to open the GUI for another player.
 
 <details>
 <summary>settings.yml — bundled selling GUI</summary>
@@ -35,3 +44,5 @@ gui:
 ~~~
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

@@ -1,11 +1,13 @@
-# 21 — Refine
+# Refine
 
 Refine raises an item's refinement level and applies configured stat, damage, or defense bonuses with success/failure behavior.
 
 ## Files
 
-- Settings: [modules/refine/settings.yml](../../src/main/resources/modules/refine/settings.yml)
-- Item: [modules/refine/items/sample_stone.yml](../../src/main/resources/modules/refine/items/sample_stone.yml)
+- Settings: modules/refine/settings.yml
+- Item: modules/refine/items/sample_stone.yml
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/refine)
 
 ## Commands and permissions
 
@@ -16,6 +18,13 @@ Refine raises an item's refinement level and applies configured stat, damage, or
 ## Configuration and example
 
 refine.max-level, fail-level-downgrade, and fail-silent-rate-bonus control risk. A stone's refine-by-level adds item stats, damage types, or defense types.
+
+## Administrator notes
+
+- Failure can downgrade refinement levels. Document this to players and test every threshold in `fail-level-downgrade`.
+- Calculate cumulative bonuses at `refine.max-level`, including gems, sets, classes, and other stat sources.
+- Use disposable copies for success and failure tests; existing refined items may retain metadata from older configurations.
+- Restrict `refine` and `downgrade` permissions and verify commands cannot bypass intended materials or costs.
 
 <details>
 <summary>items/sample_stone.yml — bundled refine stone</summary>
@@ -43,3 +52,5 @@ refine-by-level:
 ~~~
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

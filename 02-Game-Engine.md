@@ -1,3 +1,5 @@
+# 02 - Game Engine
+
 Main file: `plugins/Divinity/engine.yml`
 
 The engine applies globally. Change it before balancing individual items.
@@ -20,6 +22,14 @@ The engine applies globally. Change it before balancing individual items.
 - `effective-in-offhand: false` prevents off-hand bonuses from applying.
 - `allow-hold-items-you-cant-use` only changes whether a player can hold the item; requirements still block its attributes.
 - `disable-vanilla-sweep-attack: true` is useful when `AOE_DAMAGE` already supplies area damage.
+
+## Administrator notes
+
+- Back up `engine.yml` before changing combat formulas or `vanilla-only` behavior; these options affect every item and entity.
+- Compatibility provider names must match installed plugins. Remove stale provider selections before removing an integration plugin.
+- Change performance intervals in small steps and measure timings under realistic combat load.
+- Treat packet features as compatibility-sensitive. If glow, health display, or particles behave incorrectly, test with packet-related plugins disabled on staging.
+- Restart after engine changes. Then test PvE, PvP, projectiles, shields, off-hand items, durability, death, and reconnect persistence.
 
 <details>
 <summary><code>engine.yml</code> — packet, compatibility, performance, and combat example</summary>

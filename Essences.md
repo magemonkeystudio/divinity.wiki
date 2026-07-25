@@ -1,12 +1,14 @@
-# 09 — Essences
+# Essences
 
 Essences are socketable effects such as trails and helixes. The module also provides a merchant GUI.
 
 ## Files
 
-- Settings: [`modules/essences/settings.yml`](../../src/main/resources/modules/essences/settings.yml)
-- Items: `light_trail.yml`, `magic_helix.yml` in [`items/`](../../src/main/resources/modules/essences/items/)
-- Merchant: [`merchant.yml`](../../src/main/resources/modules/essences/merchant.yml)
+- Settings: `modules/essences/settings.yml`
+- Items: `light_trail.yml`, `magic_helix.yml` in `items/`
+- Merchant: `merchant.yml`
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/essences)
 
 ## Commands and permissions
 
@@ -18,6 +20,13 @@ Essences are socketable effects such as trails and helixes. The module also prov
 ## Configuration and example
 
 `socketing.allow-duplicated-items`, the animated bar, `failure.destroy-target`, and merchant settings control the socketing experience. Item `target-requirements.socket: default` selects the socket category.
+
+## Administrator notes
+
+- The bundled socket failure settings can destroy the target item. Confirm `socketing.failure` before production rollout.
+- If the merchant is enabled, verify Vault, the economy provider, prices, and both merchant permissions.
+- Decide whether duplicated essence IDs are allowed and test multiple filled sockets on old and new items.
+- Back up representative player items before changing socket categories, effects, or failure behavior.
 
 <details>
 <summary><code>items/light_trail.yml</code> — bundled essence</summary>
@@ -47,3 +56,5 @@ target-requirements:
 ```
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

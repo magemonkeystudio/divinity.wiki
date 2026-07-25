@@ -1,3 +1,5 @@
+# 03 - Item Stats
+
 Stat definitions live in `plugins/Divinity/item_stats/`.
 
 ## Definition files
@@ -64,3 +66,11 @@ ESSENCE:
 </details>
 
 For a complete list of IDs and lore formats, use the matching generated YAML file as the reference; module examples show how these IDs are consumed.
+
+## Administrator notes
+
+- Stat, damage, defense, ammo, hand, and socket IDs are persistent references. Prefer adding a new ID over renaming one used by existing items.
+- A capacity of `-1` is unlimited. Set deliberate caps for percentages, multipliers, regeneration, penetration, and other balance-sensitive values.
+- Damage and defense IDs should be changed together so every damage type has the intended protection path.
+- Back up player inventories and module content before changing socket categories or lore formats. Test old and newly generated items after restart.
+- Avoid changing several formulas and capacities at once; otherwise balance regressions are difficult to isolate.

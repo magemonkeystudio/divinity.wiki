@@ -1,3 +1,5 @@
+# 01 - Global Configuration
+
 Main file: `plugins/Divinity/config.yml`
 
 ## What it controls
@@ -18,6 +20,14 @@ Main file: `plugins/Divinity/config.yml`
 - Add new tier IDs instead of renaming tiers already used by item files.
 - Use the existing aliases (`div`, `prorpgitems`, `rpgitems`, `rpgi`, `quantumrpg`, `qrpg`) when testing compatibility.
 - Treat material groups as API: item requirements refer to names such as `WEAPON` and `ARMOR`.
+
+## Administrator notes
+
+- Stop the server and back up the complete Divinity data folder before changing `data.storage`. Copying configuration does not migrate existing player data between SQLite and MySQL.
+- Keep database credentials out of screenshots, support pastes, and public repositories. Restrict the database account to Divinity's database.
+- Test `data.purge` on a backup first. Purged player records cannot be reconstructed from configuration files.
+- Tier IDs, item subtype IDs, item group IDs, and module IDs are references. Renaming them can invalidate existing items or dependent module content.
+- Leave `modules: { }` unchanged unless the installed build explicitly documents an override. Module behavior remains in each `modules/<module>/settings.yml`.
 
 ## Example: adding a tier and a subtype
 
@@ -64,4 +74,4 @@ item-groups:
 
 Reload the affected module after changing its files. For global changes, a full server restart is safer because storage, tiers, and item classifications can be referenced during module startup.
 
-See also: [11 — Commands and Permissions](11-Commands-and-Permissions.md), [03 — Item Stats](03-Item-Stats.md).
+See also: [06 - Commands and Permissions](06-Commands-and-Permissions.md), [03 - Item Stats](03-Item-Stats.md), and [07 - Troubleshooting](07-Troubleshooting.md).

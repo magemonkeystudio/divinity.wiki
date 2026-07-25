@@ -1,11 +1,13 @@
-# 11 — Fortify
+# Fortify
 
 Fortify stones protect socketing attempts for selected modules and target levels.
 
 ## Files
 
-- Settings: [`modules/fortify/settings.yml`](../../src/main/resources/modules/fortify/settings.yml)
-- Stones: `stone_essence.yml`, `stone_gem.yml`, `stone_refine.yml`, `stone_rune.yml` in [`items/`](../../src/main/resources/modules/fortify/items/)
+- Settings: `modules/fortify/settings.yml`
+- Stones: `stone_essence.yml`, `stone_gem.yml`, `stone_refine.yml`, `stone_rune.yml` in `items/`
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/fortify)
 
 ## Commands and permissions
 
@@ -16,6 +18,13 @@ Fortify stones protect socketing attempts for selected modules and target levels
 ## Configuration and example
 
 `protection.modules` limits a stone to one or more module IDs. `chance-by-level` is the protection chance at each stone level.
+
+## Administrator notes
+
+- A fortify stone protects only the module IDs listed under `protection.modules`; verify those IDs match the installed modules.
+- Calculate the effective chance at every stone level and test both protected and unprotected failure paths.
+- Check whether repeated fortification or removal can stack, refund, or preserve protection in unintended ways.
+- Back up test items before using `fortify` or `unfortify` commands on production equipment.
 
 <details>
 <summary><code>items/stone_essence.yml</code> — bundled essence protection stone</summary>
@@ -45,3 +54,5 @@ target-requirements:
 ```
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).

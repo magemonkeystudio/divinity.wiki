@@ -1,11 +1,13 @@
-# 10 — Extractor
+# Extractor
 
 Extractor removes a filled socket and returns the socket item through a GUI.
 
 ## Files
 
-- Settings: [`modules/extractor/settings.yml`](../../src/main/resources/modules/extractor/settings.yml)
-- Tools: `tool_armor.yml`, `tool_wpn.yml` in [`items/`](../../src/main/resources/modules/extractor/items/)
+- Settings: `modules/extractor/settings.yml`
+- Tools: `tool_armor.yml`, `tool_wpn.yml` in `items/`
+
+- [Bundled resources on GitHub](https://github.com/magemonkeystudio/divinity/tree/dev/src/main/resources/modules/extractor)
 
 ## Commands and permissions
 
@@ -16,6 +18,13 @@ Extractor removes a filled socket and returns the socket item through a GUI.
 ## Configuration and example
 
 `extraction.price` sets prices by socket type and category. The tool's level ranges can restrict which target item levels are valid.
+
+## Administrator notes
+
+- Extraction prices depend on socket type and category; verify every configured category has an intentional price.
+- Test extraction with the economy provider unavailable, insufficient funds, a full inventory, and multiple filled sockets.
+- Narrow tool requirements so armor and weapon extractors cannot target unintended modules or level ranges.
+- Grant the GUI and open-command permissions separately when moderators may open the interface for other players.
 
 <details>
 <summary><code>items/tool_armor.yml</code> — bundled extraction tool</summary>
@@ -43,3 +52,5 @@ target-requirements:
 ```
 
 </details>
+
+See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).
