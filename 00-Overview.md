@@ -1,5 +1,3 @@
-# 00 — Overview
-
 Divinity is the shared RPG layer behind custom equipment, combat rules, progression, and optional gameplay systems.
 
 ## The mental model
