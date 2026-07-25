@@ -1,5 +1,3 @@
-# 01 — Global Configuration
-
 Main file: `plugins/Divinity/config.yml`
 
 ## What it controls
