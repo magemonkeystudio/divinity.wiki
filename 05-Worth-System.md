@@ -32,4 +32,4 @@ Start with common drops and custom items, then test the Sell GUI. If a module ap
 - Test stack sizes, custom items, damaged items, generated items, and items with `SALE_PRICE` to prevent duplication or unintended payouts.
 - Review Drops, Loot, Money, Repair, and Sell together; they form one economy loop.
 
-See [08 - Modules](08-Modules.md) and [Sell](Sell.md).
+See [08 - Modules](https://github.com/magemonkeystudio/divinity/wiki/08-Modules) and [Sell](https://github.com/magemonkeystudio/divinity/wiki/Sell).

@@ -53,4 +53,4 @@ refine-by-level:
 
 </details>
 
-See [Modules](08-Modules.md) and [Commands and Permissions](06-Commands-and-Permissions.md).
+See [Modules](https://github.com/magemonkeystudio/divinity/wiki/08-Modules) and [Commands and Permissions](https://github.com/magemonkeystudio/divinity/wiki/06-Commands-and-Permissions).

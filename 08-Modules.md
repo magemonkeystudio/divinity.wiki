@@ -6,31 +6,31 @@ Every module has a `settings.yml` file. Content is beside it when the module sup
 
 | Page | Module | Main content |
 |---|---|---|
-| [Active Items](Active-Items.md) | use-on-click items | `items/` |
-| [Arrows](Arrows.md) | custom projectiles | `items/` |
-| [Classes](Classes.md) | classes and progression | `classes/`, `aspects.yml`, `leveling.yml`, `combo.yml` |
-| [Combat Log](Combat-Log.md) | combat messages and logging | settings only |
-| [Consumables](Consumables.md) | food and potions | `items/` |
-| [Custom Items](Custom-Items.md) | static items | `items/` |
-| [Dismantle](Dismantle.md) | break items into results | `items/`, `source/` |
-| [Drops](Drops.md) | mob drop tables | `mobs/`, `tables/` |
-| [Essences](Essences.md) | essence socketing | `items/`, `merchant.yml` |
-| [Extractor](Extractor.md) | remove sockets | `items/` |
-| [Fortify](Fortify.md) | fortification stones | `items/` |
-| [Gems](Gems.md) | gem socketing | `items/`, `merchant.yml` |
-| [Identify](Identify.md) | reveal generated item stats | `items/`, `tomes/` |
-| [Item Generator](Item-Generator.md) | procedural items | `items/` |
-| [Item Hints](Item-Hints.md) | hints and glow | settings only |
-| [Loot](Loot.md) | loot containers | settings only |
-| [Magic Dust](Magic-Dust.md) | improve socket rates | `items/` |
-| [Money](Money.md) | money items | `items/` |
-| [Party](Party.md) | party play | settings only |
-| [Sell](Sell.md) | sell GUI | settings only |
-| [Refine](Refine.md) | refine item stats | `items/` |
-| [Repair](Repair.md) | repair durability | `items/` |
-| [Runes](Runes.md) | rune socketing | `items/`, `merchant.yml` |
-| [Sets](Sets.md) | set bonuses | `items/` |
-| [Soulbound](Soulbound.md) | binding and trading | settings only |
+| [Active Items](https://github.com/magemonkeystudio/divinity/wiki/Active-Items) | use-on-click items | `items/` |
+| [Arrows](https://github.com/magemonkeystudio/divinity/wiki/Arrows) | custom projectiles | `items/` |
+| [Classes](https://github.com/magemonkeystudio/divinity/wiki/Classes) | classes and progression | `classes/`, `aspects.yml`, `leveling.yml`, `combo.yml` |
+| [Combat Log](https://github.com/magemonkeystudio/divinity/wiki/Combat-Log) | combat messages and logging | settings only |
+| [Consumables](https://github.com/magemonkeystudio/divinity/wiki/Consumables) | food and potions | `items/` |
+| [Custom Items](https://github.com/magemonkeystudio/divinity/wiki/Custom-Items) | static items | `items/` |
+| [Dismantle](https://github.com/magemonkeystudio/divinity/wiki/Dismantle) | break items into results | `items/`, `source/` |
+| [Drops](https://github.com/magemonkeystudio/divinity/wiki/Drops) | mob drop tables | `mobs/`, `tables/` |
+| [Essences](https://github.com/magemonkeystudio/divinity/wiki/Essences) | essence socketing | `items/`, `merchant.yml` |
+| [Extractor](https://github.com/magemonkeystudio/divinity/wiki/Extractor) | remove sockets | `items/` |
+| [Fortify](https://github.com/magemonkeystudio/divinity/wiki/Fortify) | fortification stones | `items/` |
+| [Gems](https://github.com/magemonkeystudio/divinity/wiki/Gems) | gem socketing | `items/`, `merchant.yml` |
+| [Identify](https://github.com/magemonkeystudio/divinity/wiki/Identify) | reveal generated item stats | `items/`, `tomes/` |
+| [Item Generator](https://github.com/magemonkeystudio/divinity/wiki/Item-Generator) | procedural items | `items/` |
+| [Item Hints](https://github.com/magemonkeystudio/divinity/wiki/Item-Hints) | hints and glow | settings only |
+| [Loot](https://github.com/magemonkeystudio/divinity/wiki/Loot) | loot containers | settings only |
+| [Magic Dust](https://github.com/magemonkeystudio/divinity/wiki/Magic-Dust) | improve socket rates | `items/` |
+| [Money](https://github.com/magemonkeystudio/divinity/wiki/Money) | money items | `items/` |
+| [Party](https://github.com/magemonkeystudio/divinity/wiki/Party) | party play | settings only |
+| [Sell](https://github.com/magemonkeystudio/divinity/wiki/Sell) | sell GUI | settings only |
+| [Refine](https://github.com/magemonkeystudio/divinity/wiki/Refine) | refine item stats | `items/` |
+| [Repair](https://github.com/magemonkeystudio/divinity/wiki/Repair) | repair durability | `items/` |
+| [Runes](https://github.com/magemonkeystudio/divinity/wiki/Runes) | rune socketing | `items/`, `merchant.yml` |
+| [Sets](https://github.com/magemonkeystudio/divinity/wiki/Sets) | set bonuses | `items/` |
+| [Soulbound](https://github.com/magemonkeystudio/divinity/wiki/Soulbound) | binding and trading | settings only |
 
 ## Administrator rollout
 
@@ -40,4 +40,4 @@ Every module has a `settings.yml` file. Content is beside it when the module sup
 - Use module reloads for isolated content changes; restart after engine, storage, compatibility, or module-loading changes.
 - Test success, failure, full-inventory, disconnect, death, and restart behavior before production use.
 
-The shared command and permission model is documented in [06 - Commands and Permissions](06-Commands-and-Permissions.md).
+The shared command and permission model is documented in [06 - Commands and Permissions](https://github.com/magemonkeystudio/divinity/wiki/06-Commands-and-Permissions).

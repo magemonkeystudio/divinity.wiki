@@ -103,7 +103,7 @@ Modules like `sell` or `repair` don’t function; players can't buy or sell.
 
 **Fix:**
 - Test with a non-operator account; operator status can hide permission mistakes.
-- Check the exact `divinity.*` node from [Commands and Permissions](06-Commands-and-Permissions.md).
+- Check the exact `divinity.*` node from [Commands and Permissions](https://github.com/magemonkeystudio/divinity/wiki/06-Commands-and-Permissions).
 - Older setups may use the equivalent `quantumrpg.*` node.
 - GUI access and command access can be separate permissions.
 

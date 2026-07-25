@@ -74,4 +74,4 @@ item-groups:
 
 Reload the affected module after changing its files. For global changes, a full server restart is safer because storage, tiers, and item classifications can be referenced during module startup.
 
-See also: [06 - Commands and Permissions](06-Commands-and-Permissions.md), [03 - Item Stats](03-Item-Stats.md), and [07 - Troubleshooting](07-Troubleshooting.md).
+See also: [06 - Commands and Permissions](https://github.com/magemonkeystudio/divinity/wiki/06-Commands-and-Permissions), [03 - Item Stats](https://github.com/magemonkeystudio/divinity/wiki/03-Item-Stats), and [07 - Troubleshooting](https://github.com/magemonkeystudio/divinity/wiki/07-Troubleshooting).

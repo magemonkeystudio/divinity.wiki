@@ -58,9 +58,9 @@ Edit the generated copy in `plugins/Divinity/`, not the jar. Preserve indentatio
 
 ## Next pages
 
-- [01 - Global Configuration](01-Global-Configuration.md)
-- [02 - Game Engine](02-Game-Engine.md)
-- [03 - Item Stats](03-Item-Stats.md)
-- [06 - Commands and Permissions](06-Commands-and-Permissions.md)
-- [07 - Troubleshooting](07-Troubleshooting.md)
-- [08 - Modules](08-Modules.md)
+- [01 - Global Configuration](https://github.com/magemonkeystudio/divinity/wiki/01-Global-Configuration)
+- [02 - Game Engine](https://github.com/magemonkeystudio/divinity/wiki/02-Game-Engine)
+- [03 - Item Stats](https://github.com/magemonkeystudio/divinity/wiki/03-Item-Stats)
+- [06 - Commands and Permissions](https://github.com/magemonkeystudio/divinity/wiki/06-Commands-and-Permissions)
+- [07 - Troubleshooting](https://github.com/magemonkeystudio/divinity/wiki/07-Troubleshooting)
+- [08 - Modules](https://github.com/magemonkeystudio/divinity/wiki/08-Modules)
