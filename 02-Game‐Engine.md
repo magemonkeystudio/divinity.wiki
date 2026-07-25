@@ -54,6 +54,14 @@ combat:
   bows-do-full-melee-damage: false
   damage-modifier-for-cooldown: 1.0
   max-get-target-distance: 30.0
+
+vanilla-only:
+  # When enabled, Divinity will not replace vanilla entity-stat handling.
+  entity-stats: false
+  # When enabled, Divinity will not add generated vanilla item attributes.
+  item-stats: false
+  # When enabled, Divinity leaves damage events to Minecraft's vanilla handling.
+  damage-handling: false
 ```
 
 </details>
