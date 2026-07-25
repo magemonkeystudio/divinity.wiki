@@ -1,4 +1,4 @@
-# 03 - Item Stats
+# 3 - Item Stats
 
 Stat definitions live in `plugins/Divinity/item_stats/`.
 
