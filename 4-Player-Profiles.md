@@ -1,4 +1,4 @@
-# 04 - Player Profiles
+# 4 - Player Profiles
 
 Profiles let one player keep separate character-like states for classes, builds, or play styles.
 
