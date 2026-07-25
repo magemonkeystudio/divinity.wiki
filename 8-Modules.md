@@ -6,9 +6,7 @@ Every module has a `settings.yml` file. Content is beside it when the module sup
 
 | Page | Module | Main content |
 |---|---|---|
-| [Active Items](https://github.com/magemonkeystudio/divinity/wiki/Active-Items) | use-on-click items | `items/` |
 | [Arrows](https://github.com/magemonkeystudio/divinity/wiki/Arrows) | custom projectiles | `items/` |
-| [Classes](https://github.com/magemonkeystudio/divinity/wiki/Classes) | classes and progression | `classes/`, `aspects.yml`, `leveling.yml`, `combo.yml` |
 | [Combat Log](https://github.com/magemonkeystudio/divinity/wiki/Combat-Log) | combat messages and logging | settings only |
 | [Consumables](https://github.com/magemonkeystudio/divinity/wiki/Consumables) | food and potions | `items/` |
 | [Custom Items](https://github.com/magemonkeystudio/divinity/wiki/Custom-Items) | static items | `items/` |
