@@ -11,7 +11,7 @@ Divinity is the shared RPG layer used to create custom equipment and combat syst
 - **Tiers** — rarity/name colors such as Common, Rare, Superior, Fabled, Eternal, and Mythic.
 - **Item types and groups** — classify vanilla materials as swords, armor, weapons, tools, and similar categories.
 - **Item stats** — add damage, defense, utility, requirements, durability, sockets, and other attributes to items.
-- **Modules** — optional systems such as refining, runes, classes, loot, and parties.
+- **Modules** — optional systems such as refining, runes, loot, and parties.
 - **Profiles** — let a player keep separate character-like configurations and class progress.
 
 ## Important files
