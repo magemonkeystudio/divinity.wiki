@@ -1,4 +1,3 @@
-# 02 — Arrows
 Arrows adds custom projectile items. Effects can be attached while the projectile is flying and when it hits.
 
 ## Files
