@@ -1,4 +1,4 @@
-# 06 - Commands and Permissions
+# 6 - Commands and Permissions
 
 Divinity exposes a root command with aliases from `config.yml`. The bundled aliases are `div`, `prorpgitems`, `rpgitems`, `rpgi`, `quantumrpg`, and `qrpg`.
 
