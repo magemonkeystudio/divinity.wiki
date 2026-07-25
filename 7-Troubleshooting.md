@@ -1,4 +1,4 @@
-# 07 - Troubleshooting
+# 7 - Troubleshooting
 
 This page lists frequent setup or runtime issues encountered when using Divinity, along with quick solutions. If you can't resolve your issue here, join our [Discord](https://discord.gg/6UzkTe6RvW) for support.
 
