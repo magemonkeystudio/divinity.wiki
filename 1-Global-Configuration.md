@@ -1,4 +1,4 @@
-# 1 - Player Profiles
+# 1 - Global Configuration
 Main file: `plugins/Divinity/config.yml`
 
 ## What it controls
