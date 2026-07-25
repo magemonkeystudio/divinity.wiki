@@ -1,4 +1,4 @@
-# 05 - Worth System
+# 5 - Worth System
 
 Main file: `plugins/Divinity/worth.yml`
 
