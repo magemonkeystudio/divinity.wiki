@@ -1,4 +1,4 @@
-# 02 - Game Engine
+# 2 - Game Engine
 
 Main file: `plugins/Divinity/engine.yml`
 
