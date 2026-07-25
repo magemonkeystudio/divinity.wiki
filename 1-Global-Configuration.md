@@ -1,38 +1,69 @@
-# Global Configuration
+# 01 — Global Configuration
 
 Main file: `plugins/Divinity/config.yml`
 
-## What this page is for
+## What it controls
 
-This page covers server-wide defaults: storage, tiers, item classification, language, aliases, and the global module switch. It does not replace the module-specific `settings.yml` files.
-
-## Configuration files
-
-- `config.yml` — global settings and module overrides.
-- `lang/messages_en.yml` and other language files — player-facing messages.
-- `modules/<module>/settings.yml` — behavior belonging only to one module.
-
-## Settings worth changing first
-
-| Section | What it controls |
+| Section | Use it for |
 |---|---|
-| `divinity` | Language, command aliases, and the display prefix. |
-| `data` | Auto-save interval and SQLite/MySQL storage settings. |
-| `tiers` | Tier IDs, colors, and displayed names. |
-| `modules` | Global module enable/disable overrides. |
-| `item-sub-types` | Custom item types mapped to Minecraft materials. |
-| `item-groups` | Broad groups such as `WEAPON`, `TOOL`, and `ARMOR`. |
+| `divinity` | language, aliases, and chat prefix |
+| `data` | autosave, SQLite/MySQL connection, and purge settings |
+| `tiers` | stable tier IDs, colors, and display names |
+| `modules` | global module overrides; `{ }` means use module defaults |
+| `item-sub-types` | specific classifications such as `sword`, `helmet`, or `bow` |
+| `item-groups` | broad classifications such as `WEAPON`, `TOOL`, and `ARMOR` |
 
-## Storage
+## First changes to make
 
-SQLite is the default and requires no database service. Use the storage fields under `data.storage` when connecting to MySQL. Keep `data.auto-save` enabled so player data is written regularly.
+- Keep `data.storage.type: sqlite` for a single server with no database service.
+- Change `data.storage.*` together when moving to MySQL.
+- Add new tier IDs instead of renaming tiers already used by item files.
+- Use the existing aliases (`div`, `prorpgitems`, `rpgitems`, `rpgi`, `quantumrpg`, `qrpg`) when testing compatibility.
+- Treat material groups as API: item requirements refer to names such as `WEAPON` and `ARMOR`.
 
-## Tiers and item classification
+## Example: adding a tier and a subtype
 
-Tier IDs are referenced by items and modules, so changing an ID can invalidate existing configuration. Add new tiers instead of renaming an ID that is already in use.
+<details>
+<summary><code>config.yml</code> — real structure from the bundled resource</summary>
 
-Item sub-types are specific classifications such as `sword`, `helmet`, or `bow`. Item groups are broader material collections used when an item should apply to a family of materials.
+```yaml
+divinity:
+  lang: en
+  command-aliases: div,prorpgitems,rpgitems,rpgi,quantumrpg,qrpg
+  prefix: Divinity
 
-## Module switches
+data:
+  auto-save: 15
+  storage:
+    type: sqlite
 
-Module-specific settings live under `modules/<module>/settings.yml`. Use `config.yml` for the global decision to load a module and the module file for its behavior.
+tiers:
+  rare:
+    color: '&a'
+    name: '%TIER_COLOR%Rare'
+  mythic:
+    color: '&5'
+    name: '%TIER_COLOR%Mythic'
+
+item-sub-types:
+  sword:
+    name: Sword
+    materials:
+      - WOODEN_SWORD
+      - DIAMOND_SWORD
+
+item-groups:
+  WEAPON:
+    name: Weapon
+    materials:
+      - DIAMOND_SWORD
+      - BOW
+```
+
+</details>
+
+## Reloading and validation
+
+Reload the affected module after changing its files. For global changes, a full server restart is safer because storage, tiers, and item classifications can be referenced during module startup.
+
+See also: [11 — Commands and Permissions](11-Commands-and-Permissions.md), [03 — Item Stats](03-Item-Stats.md).
