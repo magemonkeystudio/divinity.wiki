@@ -1,4 +1,4 @@
-# 08 - Modules
+# 8 - Modules
 
 Every module has a `settings.yml` file. Content is beside it when the module supports content files.
 
